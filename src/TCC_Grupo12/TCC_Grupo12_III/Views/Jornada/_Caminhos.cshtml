@@ -1,0 +1,34 @@
+@model JornadaJogoViewModel
+@using System.Text.Json
+@using TCC_Grupo12_III.Services
+@{var e=Model.Estado;var t=Model.Jogo.Tabuleiros[e.TabuleiroAtual];var rotacoes=e.Rotacoes.Count==16?e.Rotacoes:t.Pecas.Select(p=>p.Rotacao).ToList();var conectado=e.Objetivos.Contains("corredor-"+t.Id);}
+<partial name="_EstadoJogo" model="Model" />
+<form asp-action="Agir" method="post" data-game-form class="ec-path-form">
+ <input type="hidden" name="id" value="@Model.Tentativa.Id"/><input type="hidden" name="revisao" value="@e.Revisao"/><input type="hidden" name="alvo" value="@JsonSerializer.Serialize(rotacoes)" />
+ <fieldset disabled="@(Model.Tentativa.ConcluidaEm is not null)"><legend class="visually-hidden">Conexão de habitat para @t.Nome</legend>
+  <div class="ec-path-layout" data-path-board data-board-id="@t.Id" data-start="@t.Inicio" data-end="@t.Fim" data-complete="@conectado.ToString().ToLowerInvariant()">
+   <div class="ec-path-landscape">
+    <div class="ec-path-caption"><span class="ec-eyebrow">Paisagem @(e.TabuleiroAtual+1) de @Model.Jogo.Tabuleiros.Count</span><h2>@t.Titulo</h2><p>Toque nas peças para girar. Ligue o animal à folha.</p></div>
+    <div class="ec-path-grid" role="group" aria-label="Quebra-cabeça com quatro linhas e quatro colunas">
+     @for(var i=0;i<t.Pecas.Count;i++){
+      var p=t.Pecas[i];var nome=p.Tipo switch{"inicio"=>"Animal: ponto de partida","fim"=>"Vegetação: destino","bloqueio"=>"Barreira: sem passagem",_=>$"Trecho {(p.Tipo=="reta"?"reto":"curvo")}, linha {i/4+1}, coluna {i%4+1}. Ative para girar"};
+      <button class="ec-path-tile @(p.Fixa?"is-fixed":"") @(e.TrilhaConectada.Contains(i)?"is-connected":"")" type="button" data-tile="@i" data-kind="@p.Tipo" data-turn="@rotacoes[i]" data-initial-turn="@p.Rotacao" data-ports="@p.Portas" aria-label="@nome" disabled="@(p.Fixa||conectado)" style="--turn:@(rotacoes[i]*90)deg">
+       <svg class="ec-path-piece" viewBox="0 0 100 100" aria-hidden="true">
+        @if(p.Tipo=="reta"){<path d="M0 50h100"/>}else if(p.Tipo=="curva"){<path d="M50 0v25q0 25 25 25h25"/>}else if(p.Tipo is "inicio" or "fim"){@foreach(var d in Enumerable.Range(0,4).Where(d=>(p.Portas&(1<<d))!=0)){<path d="M50 50V0" transform="rotate(@(d*90) 50 50)"/>}}else{<path class="ec-path-barrier" d="m-10 75 85-85m-50 120 85-85"/>}
+       </svg>
+       @if(p.Tipo=="inicio"){<span class="ec-path-source" aria-hidden="true"><partial name="_AnimalExpedicao" model="t.Ilustracao" /></span>}
+       @if(p.Tipo=="fim"){<svg class="ec-path-leaf" viewBox="0 0 60 60" aria-hidden="true"><path d="M17 48q-6-28 30-34 7 35-30 34Z"/><path d="m13 53 28-32"/></svg>}
+      </button>
+     }
+    </div>
+    <p class="ec-path-live" data-path-status aria-live="polite">@(conectado?"✓ Habitat conectado!":"O destaque mostra a vegetação ligada ao animal.")</p><small class="ec-path-draft-note">Giros guardados neste navegador. Teste a conexão para salvar na sua conta.</small>
+   </div>
+   <aside class="ec-path-panel"><div class="ec-path-species" aria-hidden="true"><partial name="_AnimalExpedicao" model="t.Ilustracao" /></div><span class="ec-eyebrow">Conexão para</span><h2>@t.Nome</h2><p>@t.Objetivo</p>
+    @if(conectado){<div class="ec-observation-won"><span aria-hidden="true">✓</span><h3>Uma floresta com passagem!</h3></div><p>@t.Aprendizado</p><button class="ec-button" type="submit" name="acao" value="proximo-corredor" data-focus-key="proximo-corredor">Próxima paisagem</button>}
+    else{<button class="ec-button" type="submit" name="acao" value="testar-corredor" data-focus-key="testar-corredor">Testar conexão</button><button class="ec-button ec-button-outline" type="button" data-reset-path>Recomeçar as peças</button><details><summary>Como jogar</summary><p>Cada clique gira um trecho de vegetação. As extremidades precisam se encontrar. O animal e a folha ficam fixos; as barreiras cinza não permitem passagem. Quando ligar os dois pontos, teste sua conexão.</p></details>}
+    <a asp-controller="Especies" asp-action="Detalhe" asp-route-id="@t.EspecieId" target="_blank" rel="noopener">Consultar a ficha do animal</a>
+   </aside>
+  </div>
+ </fieldset>
+</form>
+<p class="ec-expedition-note">Representação educativa de conectividade de habitats. No mundo real, corredores e passagens de fauna dependem de planejamento técnico e proteção da vegetação. <a href="@t.Fonte" target="_blank" rel="noopener">Por que conectar e proteger a mata?</a></p>

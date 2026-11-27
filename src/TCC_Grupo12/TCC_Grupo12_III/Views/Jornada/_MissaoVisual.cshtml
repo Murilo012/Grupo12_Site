@@ -1,0 +1,59 @@
+@model JornadaJogoViewModel
+@using TCC_Grupo12_III.Services
+@{
+    var e=Model.Estado; var passo=MissaoPreservacaoService.Passo(Model.Jogo,e);
+    var caso=passo.Etapa==2?Model.Jogo.Resgates[e.ResgateAtual]:null;
+    var acao=caso is null?"interagir":e.SituacaoResgate switch {
+        "capturada"=>"repetir-resgate", "correta"=>"proteger-resgate", "liberta"=>"continuar-resgate",
+        _=>Model.Jogo.Versao>=7||e.AmeacaEncontrada?"responder-resgate":"encontrar-ameaca" };
+    if(Model.Jogo.Versao>=6&&passo.Etapa==3&&e.Objetivos.Contains("incendio-seguranca"))acao="ligar-emergencia";
+    if(passo.Etapa==3&&!e.Objetivos.Contains("incendio-risco"))acao=e.SituacaoIncendio=="consequencia"?"rever-incendio":"decidir-incendio";
+}
+<div class="ec-missao-visual">
+    <ol class="ec-mission-steps" aria-label="Etapas da missão">
+        @for(var i=0;i<Model.Jogo.Missoes.Count;i++){var m=Model.Jogo.Missoes[i];var feita=JornadaJogosService.MissaoConcluida(m.Id,e);
+            <li class="@(feita?"is-done":passo.Etapa==i+1?"is-current":"")" aria-current="@(passo.Etapa==i+1?"step":null)"><span>@(feita?"✓":(i+1).ToString("00"))</span>@m.Titulo</li>
+        }
+    </ol>
+    <partial name="_EstadoJogo" model="Model" />
+    <div class="ec-mission-brief"><div><h2>@passo.Titulo</h2><p>@passo.Instrucao</p></div></div>
+    <form asp-action="Agir" method="post" data-game-form class="ec-mission-controls ec-viva-controls">
+        <input type="hidden" name="id" value="@Model.Tentativa.Id" /><input type="hidden" name="revisao" value="@e.Revisao" />
+        <input type="hidden" name="acao" value="@acao" /><input type="hidden" name="destino" value="@(caso?.Id??passo.Destino)" />
+        <fieldset disabled="@(Model.Tentativa.ConcluidaEm is not null)"><legend class="visually-hidden">@passo.Titulo</legend>
+            <partial name="_CenarioVisual" model="Model" />
+        </fieldset>
+    </form>
+    @if(Model.Tentativa.Aprovada){<div class="ec-notice ec-mission-complete"><strong>Missão cumprida! Seu mapa está desbloqueado.</strong><p>Você cuidou da trilha, protegeu a fauna e pediu ajuda diante do incêndio.</p><a class="ec-button" asp-action="Resultado" asp-route-id="@Model.Tentativa.Id">Ver minha conquista</a></div>}
+    <details class="ec-game-reference"><summary>O que aprendi e referências</summary>
+        <ul class="ec-checklist ec-learning-checklist" aria-label="Aprendizados e referências da missão">
+            @foreach (var m in Model.Jogo.Missoes)
+            {
+                var feita = JornadaJogosService.MissaoConcluida(m.Id, e);
+                <li class="ec-checklist-item">
+                    <input type="checkbox" checked="@feita" disabled aria-label="@(feita ? "Etapa concluída" : "Etapa pendente")" />
+                    <div class="ec-checklist-copy"><strong>@m.Titulo</strong><p>@m.Aprendizado</p><a href="@m.Fonte" target="_blank" rel="noopener">Consultar orientação oficial &#8599;</a></div>
+                </li>
+            }
+            @foreach (var c in Model.Jogo.Resgates)
+            {
+                var imagem = c.Id switch
+                {
+                    "saira" => "/img/especies/saira-sete-cores.jpg",
+                    "papagaio" => "/img/especies/papagaio-de-peito-roxo.jpg",
+                    "bugio" => "/img/especies/bugio-ruivo.jpg",
+                    "cateto" => "/img/especies/cateto.jpg",
+                    _ => "/img/jogos/cantareira-harmonia.svg"
+                };
+                var feita = JornadaJogosService.MissaoConcluida("resgate", e);
+                <li class="ec-checklist-item ec-checklist-item--illustrated">
+                    <img class="ec-checklist-image" src="@imagem" alt="" loading="lazy" width="160" height="112" />
+                    <input type="checkbox" checked="@feita" disabled aria-label="@(feita ? "Resgate concluído" : "Resgate em andamento")" />
+                    <div class="ec-checklist-copy"><strong>@c.Nome</strong><p>@c.Explicacao</p><span><a asp-controller="Especies" asp-action="Detalhe" asp-route-id="@c.EspecieId">Revisar ficha educativa</a> &middot; <a href="@c.Fonte" target="_blank" rel="noopener">Referência da espécie</a></span></div>
+                </li>
+            }
+        </ul>
+        <p>História fictícia. Não confronte pessoas nem solte animais por conta própria. O telefone do jogo não faz chamadas reais.</p>
+    </details>
+    <p class="ec-visual-help">Arraste ou selecione os objetos. Pelo teclado: Tab, Enter e Escape. Incêndio real no Brasil: 193, de um local seguro.</p>
+</div>

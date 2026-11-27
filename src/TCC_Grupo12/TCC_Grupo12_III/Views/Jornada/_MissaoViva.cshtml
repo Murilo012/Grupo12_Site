@@ -1,0 +1,36 @@
+@model JornadaJogoViewModel
+@using TCC_Grupo12_III.Services
+@{
+    var e=Model.Estado;var passo=MissaoPreservacaoService.Passo(Model.Jogo,e);var caso=passo.Etapa==2?Model.Jogo.Resgates[e.ResgateAtual]:null;
+    var embedded=Model.Jogo.Versao>=4&&passo.Etapa is 2 or 3;
+    var action=caso is null?"interagir":e.SituacaoResgate=="capturada"?"repetir-resgate":e.SituacaoResgate=="liberta"?"continuar-resgate":e.SituacaoResgate=="correta"?"proteger-resgate":"responder-resgate";
+    if(Model.Jogo.Versao>=4&&passo.Etapa==3&&!e.Objetivos.Contains("incendio-risco")){action=e.SituacaoIncendio=="consequencia"?"rever-incendio":"decidir-incendio";}
+}
+<ol class="ec-mission-steps" aria-label="Missões">@for(var i=0;i<Model.Jogo.Missoes.Count;i++){var m=Model.Jogo.Missoes[i];var feita=JornadaJogosService.MissaoConcluida(m.Id,e);<li class="@(feita?"is-done":passo.Etapa==i+1?"is-current":"")" aria-current="@(passo.Etapa==i+1?"step":null)"><span>@(feita?"✓":(i+1).ToString("00"))</span>@m.Titulo</li>}</ol>
+<partial name="_EstadoJogo" model="Model" />
+<div class="ec-mission-brief"><div><span class="ec-eyebrow">@(passo.Etapa==4?"Missão concluída":$"Etapa {passo.Etapa} de 3")</span><h2>@passo.Titulo</h2><p>@passo.Instrucao</p></div></div>
+<form asp-action="Agir" method="post" data-game-form class="ec-mission-controls ec-viva-controls">
+    <input type="hidden" name="id" value="@Model.Tentativa.Id" /><input type="hidden" name="revisao" value="@e.Revisao" />
+    <input type="hidden" name="acao" value="@action" />
+    <input type="hidden" name="destino" value="@(caso?.Id??passo.Destino)" />
+    <fieldset disabled="@(Model.Tentativa.ConcluidaEm is not null)"><legend class="visually-hidden">@passo.Titulo</legend>
+        <div class="ec-viva-layout @(embedded?"is-embedded":"")">
+            <partial name="_CenarioVivo" model="Model" />
+            @if(!embedded){<partial name="_PainelMissao" model="Model" />}
+        </div>
+    </fieldset>
+</form>
+@if(Model.Tentativa.Aprovada){<div class="ec-notice ec-mission-complete"><strong>Seu mapa está desbloqueado!</strong><p>Reveja a história e receba a conquista da Missão de Preservação.</p><a class="ec-button" asp-action="Resultado" asp-route-id="@Model.Tentativa.Id">Ver minha conquista →</a></div>}
+<details class="ec-game-reference"><summary>O que aprendi e referências</summary>
+<ul class="ec-checklist ec-learning-checklist" aria-label="Aprendizados da missão">
+@foreach (var m in Model.Jogo.Missoes)
+{
+    var feita = JornadaJogosService.MissaoConcluida(m.Id, e);
+    <li class="ec-checklist-item">
+        <input type="checkbox" checked="@feita" disabled aria-label="@(feita ? "Etapa concluída" : "Etapa pendente")" />
+        <div class="ec-checklist-copy"><strong>@m.Titulo</strong><p>@m.Aprendizado</p><a href="@m.Fonte" target="_blank" rel="noopener">Consultar orientação oficial &#8599;</a></div>
+    </li>
+}
+</ul>
+</details>
+<p class="ec-game-caption">História fictícia de educação ambiental. A captura pode ser revertida ao tentar novamente. Na vida real, não confronte traficantes nem solte animais por conta própria. O rádio do jogo não faz ligações; em uma emergência real de incêndio no Brasil, acione 193 de um local seguro.</p>

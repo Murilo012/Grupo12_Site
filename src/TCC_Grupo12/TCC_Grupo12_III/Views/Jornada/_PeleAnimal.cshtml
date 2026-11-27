@@ -1,0 +1,56 @@
+﻿@model JornadaJogoViewModel
+@using System.Globalization
+@using System.Text.Json
+@{
+ var e=Model.Estado;var f=TCC_Grupo12_III.Services.VivenciasFaunaService.Apresentar(Model.Jogo.Vidas[e.VidaAtual]);var pos=f.Pontos.Single(p=>p.Id==e.PosicaoAnimal);
+ var metas=f.Pontos.Where(p=>p.Objetivo!="").ToList();var venceu=metas.All(p=>e.Objetivos.Contains("vida-"+f.Id+"-"+p.Objetivo));
+ var completo=Model.Tentativa.Aprovada;string N(double n)=>n.ToString(CultureInfo.InvariantCulture);
+ var config=new {fase=e.VidaAtual,totalFases=Model.Jogo.Vidas.Count,especie=f.Id,ilustracao=f.Ilustracao,posicao=pos.Id,revisao=e.Revisao,pontos=Model.Tentativa.Pontos,total=Model.Tentativa.Total,objetivos=e.Objetivos,completa=completo,
+  resultado=Url.Action("Resultado",new{id=Model.Tentativa.Id}),pontosHabitat=f.Pontos.Where(p=>p.Permitido).Select(p=>new {id=p.Id,x=p.X,y=p.Y,vizinhos=p.Vizinhos,nome=p.Nome,elemento=p.Elemento,acao=p.Acao,objetivo=p.Objetivo,aprendizado=p.Aprendizado})};
+}
+<form asp-action="Agir" method="post" data-adventure-form>
+ <input type="hidden" name="id" value="@Model.Tentativa.Id"/><input type="hidden" name="revisao" value="@e.Revisao"/>
+ <script type="application/json" data-adventure-config>@Html.Raw(JsonSerializer.Serialize(config,new JsonSerializerOptions(JsonSerializerDefaults.Web)))</script>
+ <div class="ec-adventure" data-adventure data-phase="@f.Id">
+  <div class="ec-adventure-toolbar">
+   <div><span class="ec-eyebrow">Você é</span><h2>@f.Nome</h2></div><span class="ec-adventure-habitat">@(f.Habitat=="copas"?"Entre as copas":f.Habitat=="ciliar"?"Mata ao anoitecer":"Chão da floresta")</span>
+   <div class="ec-adventure-phase" aria-label="Animal @(e.VidaAtual+1) de @Model.Jogo.Vidas.Count">@for(var n=0;n<Model.Jogo.Vidas.Count;n++){<span class="@(n<=e.VidaAtual?"is-active":"")" aria-hidden="true"></span>}<small>@(e.VidaAtual+1) / @Model.Jogo.Vidas.Count</small></div>
+  </div>
+  <div class="ec-adventure-world" tabindex="0" aria-label="Habitat de @f.Nome. Toque em um objetivo para ir até ele ou use as setas para mover." data-adventure-world>
+   <partial name="_CenarioAventura" model="f.Habitat" />
+   <div class="ec-adventure-hint"><span aria-hidden="true">◎</span><span data-adventure-hint>Toque em um objetivo. O animal vai até ele.</span></div>
+   <div class="ec-adventure-field">
+    @if(f.Habitat=="copas"){
+     <svg class="ec-adventure-branches" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+     @foreach(var a in f.Pontos.Where(p=>p.Permitido)){@foreach(var id in a.Vizinhos.Where(v=>string.CompareOrdinal(v,a.Id)>0)){var b=f.Pontos.Single(p=>p.Id==id);if(b.Permitido){<path d="M @N(a.X) @N(a.Y) Q @N((a.X+b.X)/2) @N((a.Y+b.Y)/2+3) @N(b.X) @N(b.Y)"/>}}}
+     </svg>
+    }
+    @foreach(var m in metas){var feito=e.Objetivos.Contains("vida-"+f.Id+"-"+m.Objetivo);
+     <button type="button" class="ec-adventure-goal @(feito?"is-done":"")" style="left:@N(m.X)%;top:@N(m.Y)%" data-adventure-goal="@m.Id" aria-label="@m.Acao@(feito?", concluído":"")" aria-pressed="@(feito?"true":"false")" disabled="@venceu">
+      <span class="ec-adventure-goal-art" aria-hidden="true">@if(m.Elemento=="grupo"){<partial name="_AnimalAventura" model="f.Ilustracao"/><span class="ec-adventure-companion"><partial name="_AnimalAventura" model="f.Ilustracao"/></span>}else{<partial name="_AlvoAventura" model="m.Elemento"/>}</span>
+      <span class="ec-adventure-goal-label"><span data-goal-label>@m.Acao</span><span class="ec-adventure-check" aria-hidden="true">✓</span></span>
+     </button>
+    }
+    <div class="ec-adventure-actor" style="left:@N(pos.X)%;top:@N(pos.Y)%" role="img" aria-label="Seu animal: @f.Nome" data-adventure-actor>
+     <div class="ec-adventure-facing"><partial name="_AnimalAventura" model="f.Ilustracao"/></div>
+     <span class="ec-adventure-rest" aria-hidden="true">z z z</span><span class="ec-adventure-munch" aria-hidden="true"><partial name="_AlvoAventura" model='@(f.Id=="bugio"?"folha":"fruto")'/></span>
+     <span class="ec-adventure-you">Você</span>
+    </div>
+   </div>
+   <div class="ec-adventure-controls" aria-label="Controles do animal">
+    <div class="ec-adventure-arrows"><button type="button" data-adventure-direction="-1" aria-label="Mover para a esquerda. Mantenha pressionado para continuar.">←</button><button type="button" data-adventure-direction="1" aria-label="Mover para a direita. Mantenha pressionado para continuar.">→</button></div>
+    <span>Toque no objetivo <span aria-hidden="true">·</span> ou use ← →</span>
+    <strong data-adventure-count>@(metas.Count(m=>e.Objetivos.Contains("vida-"+f.Id+"-"+m.Objetivo))) / @metas.Count <small>ações</small></strong>
+   </div>
+  </div>
+  <div class="ec-adventure-learning" aria-live="polite" aria-atomic="true"><span class="ec-adventure-learning-symbol" aria-hidden="true">❧</span><div><strong data-adventure-feedback-title>Uma floresta, diferentes formas de viver.</strong><p data-adventure-feedback>@f.Contexto</p></div></div>
+  <div class="ec-adventure-success" data-adventure-success hidden="@(!venceu)" tabindex="-1">
+   <span class="ec-adventure-success-mark" aria-hidden="true">✓</span><div><h3 data-adventure-success-title>@(completo?"Você conheceu as três espécies!":"Um dia de "+f.Nome+" completo!")</h3><p data-adventure-success-text>@(completo?"Seu chapéu e sua bússola estão esperando por você.":"Você encontrou alimento e um lugar seguro. Vamos conhecer outra forma de viver?")</p></div>
+   @if(completo){<a class="ec-button" asp-action="Resultado" asp-route-id="@Model.Tentativa.Id">Ver minha conquista</a>}else{<button class="ec-button" type="button" data-adventure-next>Próximo animal</button><a class="ec-button" data-adventure-result asp-action="Resultado" asp-route-id="@Model.Tentativa.Id" hidden>Ver minha conquista</a>}
+  </div>
+  <div class="ec-adventure-connection" role="alert" data-adventure-error hidden><p>Não foi possível confirmar o último movimento. Seu progresso anterior continua salvo.</p><button class="ec-button ec-button-outline" type="button" data-adventure-reload>Retomar do ponto salvo</button></div>
+ </div>
+ <div class="ec-adventure-footer"><span data-adventure-save>Progresso salvo · sem limite de tempo</span><a class="ec-button ec-button-outline" asp-controller="Especies" asp-action="Detalhe" asp-route-id="@f.EspecieId" target="_blank" rel="noopener">Conhecer @f.Nome ↗</a></div>
+</form>
+<noscript><p class="ec-notice">Ative o JavaScript para movimentar o animal nesta aventura.</p></noscript>
+<p class="ec-adventure-note">Você controla um animal em uma aventura ilustrada. Na floresta real, observe à distância: não alimente, toque ou siga a fauna.</p>

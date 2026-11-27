@@ -1,0 +1,52 @@
+.ec-observatory-page{isolation:isolate}
+/* Clip horizontal sem criar uma área de rolagem intermediária para o visor fixo. */
+body:has(.ec-observatory-page){overflow-x:clip}
+.ec-observe-instructions{display:flex;flex-wrap:wrap;gap:10px 32px;padding-left:20px;margin:25px 0;font-size:.94rem;color:var(--muted)}
+.ec-observe-form fieldset{min-width:0;border:0;padding:0;margin:0}
+.ec-observe-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--surface)}
+.ec-observe-view{position:relative;min-height:670px;overflow:hidden;isolation:isolate;background:#d7e5d5}
+.ec-observe-forest{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% center;transition:filter .5s}
+[data-period='1'] .ec-observe-forest{filter:brightness(.45) saturate(.65) hue-rotate(15deg)}
+.ec-observe-location{position:absolute;left:18px;top:18px;z-index:5;padding:10px 14px;border-radius:10px;background:#f9fbf3f0;color:#214f46;font-weight:600;font-size:.875rem}
+.ec-observe-location small{display:block;font-size:.75rem;font-weight:400;margin-top:2px}
+.ec-observe-sky{position:absolute;right:24px;top:24px;font-size:2.6rem;color:#f2d58b;z-index:2}
+[data-period='1'] .ec-observe-sky{color:#eff3d8}
+.ec-observe-fauna{position:absolute;left:36%;width:190px;height:190px;top:25%;transition:opacity .45s,transform .6s,filter .4s;z-index:3;filter:brightness(.3) opacity(.4);opacity:.4}
+.ec-observe-fauna.on-ground{top:58%;left:40%;width:210px;height:160px}
+.ec-observe-fauna>svg{width:100%;height:100%}
+.ec-observe-fauna>.ec-observe-branch{position:absolute;left:-48%;bottom:-8%;width:205%;height:55%;z-index:-1}
+.ec-observe-companion{position:absolute;width:65%;height:65%;left:-58%;top:45%;opacity:.8}
+.ec-observe-companion>svg{width:100%;height:100%}
+.ec-observe-companion.companion-two{left:75%;top:16%;width:50%;height:50%}
+[data-ready=true] .ec-observe-fauna{filter:none;opacity:1}
+[data-distance='2'] .ec-observe-fauna{opacity:.1;transform:translate(65px,-35px) scale(.75)}
+.ec-observe-lens{position:absolute;left:34%;top:43%;width:220px;height:170px;z-index:4;transition:top .45s,transform .45s;pointer-events:none;border:1px solid #ffffff70;border-radius:50%;background:#ffffff05;box-shadow:0 0 0 2000px #183c290d}
+[data-height='0'] .ec-observe-lens{top:60%}[data-height='2'] .ec-observe-lens{top:25%}
+[data-distance='0'] .ec-observe-lens{transform:scale(.85)}[data-distance='2'] .ec-observe-lens{transform:scale(1.15);border-color:#d8a47e}
+.ec-observe-lens>i{position:absolute;width:23px;height:23px;border-color:#fff;border-style:solid}
+.ec-observe-lens>i:nth-child(1){top:8px;left:8px;border-width:2px 0 0 2px}.ec-observe-lens>i:nth-child(2){top:8px;right:8px;border-width:2px 2px 0 0}.ec-observe-lens>i:nth-child(3){bottom:8px;left:8px;border-width:0 0 2px 2px}.ec-observe-lens>i:nth-child(4){bottom:8px;right:8px;border-width:0 2px 2px 0}
+.ec-observe-lens>span{position:absolute;inset:0;display:grid;place-items:center;font-size:1.5rem;color:#fff}
+[data-ready=true] .ec-observe-lens{border-color:#b7e1b6}
+.ec-observe-scene-status{position:absolute;bottom:50px;left:18px;right:18px;padding:12px 16px;border-radius:11px;background:#f9fbf3f2;color:#214f46;font-size:.94rem;line-height:1.5;text-align:center;z-index:6}
+.ec-observe-view-label{position:absolute;bottom:18px;left:18px;color:#fff;font-size:.8rem;background:#214f46d9;padding:4px 9px;border-radius:6px;z-index:6}
+.ec-observe-controls{padding:26px;min-width:0}
+.ec-observe-controls h2{font-size:1.5rem;margin:7px 0 18px;line-height:1.4}.ec-observe-controls h3{font-size:1.06rem;line-height:1.5}
+.ec-observe-controls p{font-size:.94rem;line-height:1.65;color:var(--muted)}
+.ec-observe-clue{padding:12px 14px;background:var(--mist);border:1px solid var(--line);border-radius:12px;margin-bottom:22px}
+.ec-observe-clue summary{font-size:.875rem;font-weight:600;color:var(--forest);cursor:pointer}.ec-observe-clue p{font-size:.875rem;margin:10px 0}
+
+.ec-observe-setting{margin:22px 0}
+.ec-observe-setting label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.94rem;font-weight:600;color:var(--forest)}
+.ec-observe-setting output{font-size:.8rem;font-weight:500;color:var(--muted)}
+.ec-observe-setting input{display:block;width:100%;height:32px;margin:8px 0;accent-color:var(--green);cursor:pointer;touch-action:pan-y}
+.ec-observe-setting>span{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
+.ec-observe-controls .ec-button{width:100%;display:flex;justify-content:center;gap:9px;min-height:48px;font-size:.94rem}
+.ec-observe-shutter>svg{width:23px;height:23px;flex-shrink:0}
+.ec-observe-species-link{display:inline-block;margin-top:18px;font-size:.875rem}
+.ec-observe-success>span{display:grid;place-items:center;width:60px;height:60px;border:2px solid var(--green);border-radius:50%;font-size:2rem;color:var(--forest);margin:25px 0 18px}
+.ec-observe-caption{font-size:.875rem;color:var(--muted);line-height:1.7;margin-top:20px}
+@media(max-width:950px){.ec-observe-layout{display:block;overflow:visible}.ec-observe-view{position:sticky;top:0;z-index:10;border-radius:19px 19px 0 0;height:330px;min-height:330px}.ec-observe-controls{padding:24px}.ec-observe-lens{left:35%;width:170px;height:125px}.ec-observe-fauna{width:140px;height:140px}.ec-observe-fauna.on-ground{width:155px;height:120px;top:50%}[data-height='0'] .ec-observe-lens{top:48%}.ec-observe-scene-status{bottom:16px;left:auto;right:14px;max-width:68%;padding:8px 12px;font-size:.875rem}.ec-observe-view-label{bottom:20px;left:14px}}
+@media(max-width:600px){.ec-observe-view{height:280px;min-height:280px}.ec-observe-controls{padding:21px}.ec-observe-fauna{left:39%;width:115px;height:115px}.ec-observe-fauna.on-ground{left:38%;top:35%;width:130px;height:100px}.ec-observe-lens{left:33%;width:145px;height:110px}[data-height='0'] .ec-observe-lens{top:35%}.ec-observe-location{left:12px;top:12px;font-size:.8rem;padding:8px 10px}.ec-observe-sky{right:16px;top:16px;font-size:2rem}.ec-observe-instructions{display:grid;gap:8px}.ec-observe-scene-status{bottom:40px;left:10px;right:10px;max-width:none;font-size:.8rem}.ec-observe-view-label{bottom:10px;font-size:.75rem}.ec-observe-setting{margin:26px 0}}
+@media(max-height:620px) and (max-width:950px){.ec-observe-view{height:210px;min-height:210px}}
+@media(prefers-reduced-motion:reduce){.ec-observe-layout *{transition:none!important;animation:none!important}}
+html[data-game-motion=off] .ec-observe-layout *{transition:none!important;animation:none!important}

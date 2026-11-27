@@ -1,0 +1,8 @@
+@model List<JornadaTentativa>
+@{ViewData["Title"]="Guardião da Cantareira";}
+<div class="ec-page">
+ <a class="ec-button ec-button-outline ec-back-button" asp-action="Index">Voltar para a jornada</a>
+ <span class="ec-eyebrow">Desafio 02 · Guardião da Cantareira</span>
+ <h1>Tabuleiro dos Hábitos</h1><p class="ec-lead">Conecte fotografias de alimentos, locomoção e convivência para conhecer as necessidades de cada espécie.</p>
+ <form asp-action="Iniciar" method="post"><input type="hidden" name="desafio" value="2"/><button class="ec-button" type="submit">Jogar Tabuleiro dos Hábitos</button></form>
+</div>

@@ -1,0 +1,10 @@
+@model string
+<div class="ec-dialer ec-quick-call" data-dialer>
+    <span class="ec-eyebrow">Chamada simulada</span>
+    <h4>@(Model=="resgate"?"Captura ilegal em andamento":"Incêndio na vegetação")</h4>
+    <p>Toque no serviço para ligar no jogo.</p>
+    @foreach(var s in new[]{(Numero:"190",Nome:"Polícia Militar"),(Numero:"192",Nome:"SAMU"),(Numero:"193",Nome:"Bombeiros")}){
+        <button type="submit" name="alvo" value="@s.Numero" data-focus-key="ligar-@s.Numero" class="ec-call-service" aria-label="Ligar @s.Numero, @s.Nome"><span aria-hidden="true">☎</span><strong>@s.Numero <small>@s.Nome</small></strong><span aria-hidden="true">Ligar</span></button>
+    }
+    <small>Nenhuma ligação real é realizada.</small>
+</div>

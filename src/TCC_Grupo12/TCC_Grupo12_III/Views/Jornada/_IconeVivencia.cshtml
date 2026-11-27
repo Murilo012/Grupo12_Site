@@ -1,0 +1,17 @@
+@model string
+<svg viewBox="0 0 100 100" fill="none" aria-hidden="true" focusable="false">
+@switch(Model){
+ case "folha":<path d="M23 76Q8 24 76 17 90 76 23 76Z" fill="#91ac75" stroke="#496f48" stroke-width="4"/><path d="m17 85 45-49m-29 27-3-18m15 6 17 1" stroke="#496f48" stroke-width="3" stroke-linecap="round"/>break;
+ case "fruto":<path d="M52 31q-1-15 13-20" stroke="#5a704b" stroke-width="5"/><path d="M52 23q12-17 26-7-4 18-26 7Z" fill="#8ca56b"/><path d="M49 35C13 12 8 82 42 87q8-3 16 0 35-8 25-39-10-26-34-13Z" fill="#bb9270" stroke="#80684e" stroke-width="3"/><path d="M31 48q-8 10-5 20" stroke="#e3c3a0" stroke-width="5" stroke-linecap="round"/>break;
+ case "grupo":<g fill="#9c8c67" stroke="#655f47" stroke-width="2"><ellipse cx="22" cy="27" rx="6" ry="12"/><ellipse cx="36" cy="27" rx="6" ry="12"/><ellipse cx="63" cy="48" rx="6" ry="12"/><ellipse cx="77" cy="48" rx="6" ry="12"/><ellipse cx="29" cy="76" rx="6" ry="12"/><ellipse cx="43" cy="76" rx="6" ry="12"/></g>break;
+ case "copa":<path d="M48 84V43m1 19L28 43m21 12 20-19" stroke="#8c805d" stroke-width="10" stroke-linecap="round"/><path d="M20 49C-2 24 17 8 35 17 50-7 75 7 75 20c29 0 25 34 4 34-15 20-45 10-47-1-6 1-9 0-12-4Z" fill="#799a6b" stroke="#52794e" stroke-width="3"/>break;
+ case "casco":<path d="M43 17C11 27 13 77 39 84q8-27 4-67Zm14 0q-4 40 4 67c27-8 29-57-4-67Z" fill="#847153" stroke="#5e5743" stroke-width="3"/>break;
+ case "bota":<path d="M35 9h32l8 54q18 13 9 26H21q-11-16 4-27Z" fill="#a5a393" stroke="#656d60" stroke-width="3"/><path d="M38 26h25M36 41h29M34 55h32M25 75h52" stroke="#e5e6d9" stroke-width="5"/>break;
+ case "pegada":<path d="M27 71q1-24 20-25 20-1 28 23 9 21-13 17l-14-4-12 4q-19 1-9-15Z" fill="#a18b68" stroke="#70654e" stroke-width="3"/><g fill="#a18b68" stroke="#70654e" stroke-width="2"><ellipse cx="21" cy="39" rx="9" ry="12" transform="rotate(-23 21 39)"/><ellipse cx="40" cy="24" rx="9" ry="12"/><ellipse cx="62" cy="24" rx="9" ry="12"/><ellipse cx="80" cy="40" rx="9" ry="12" transform="rotate(23 80 40)"/></g>break;
+ case "som":<path d="m15 43 18-2 22-20v58L33 60l-18-2Z" fill="#86a589" stroke="#4a7058" stroke-width="4"/><path d="M66 34q15 16 0 32m12-44q27 28 0 56" stroke="#4a7058" stroke-width="5" stroke-linecap="round"/>break;
+ case "manchas":<path d="M14 27q28-25 71 1l-8 56q-32-9-64 0Z" fill="#c9b68b" stroke="#807351" stroke-width="3"/><g stroke="#77694c" stroke-width="5"><ellipse cx="33" cy="40" rx="8" ry="6"/><ellipse cx="63" cy="47" rx="8" ry="7"/><ellipse cx="44" cy="68" rx="8" ry="6"/></g>break;
+ case "noite":<path d="M68 13C31-2 7 47 32 74q24 28 54-2C48 84 31 39 68 13Z" fill="#dfd7a2" stroke="#8e966d" stroke-width="3"/>break;
+ case "lupa":<circle cx="42" cy="40" r="25" fill="#deebdd" stroke="#4b7a66" stroke-width="7"/><path d="m61 61 24 24" stroke="#4b7a66" stroke-width="10" stroke-linecap="round"/><path d="M28 39q0-11 11-14" stroke="#fff" stroke-width="5" stroke-linecap="round"/>break;
+ default:<path d="M12 69q36-21 77 0M18 80h65m-49-25 8-19 8 19m16-6 6-14 6 15" stroke="#789368" stroke-width="5" stroke-linecap="round"/>break;
+}
+</svg>

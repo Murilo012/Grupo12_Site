@@ -1,0 +1,9 @@
+@model int
+@using TCC_Grupo12_III.Services
+<section class="ec-earned-reward" aria-labelledby="recompensa-titulo" data-reward-stage="@Model">
+ <partial name="_GuardiaoAvatar" model="new GuardiaoAvatarViewModel(Model,true)" />
+ <div><span class="ec-eyebrow">Seu visual evoluiu</span><h2 id="recompensa-titulo">@JornadaService.Recompensas[Model-1]</h2>
+ <p>@(Model==1?"Você ganhou seus binóculos! Seu visitante agora é um observador da fauna.":Model==2?"Seu explorador ganhou chapéu e bússola. Os binóculos continuam com você.":"Jornada concluída! Você conquistou o traje e o título educativo de Guardião da Cantareira, além do acesso ao mapa.")</p>
+ @if(Model==3){<a class="ec-button" asp-controller="Jornada" asp-action="Mapa">Abrir meu mapa</a>}else{<a class="ec-button ec-button-outline" asp-controller="Jornada" asp-action="Progresso">Ver meu visual e minhas conquistas</a>}
+ </div>
+</section>

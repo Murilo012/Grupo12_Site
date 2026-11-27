@@ -1,0 +1,17 @@
+.ec-admin-module-nav{margin:20px 0 26px}
+.ec-admin-nav-groups{display:grid;grid-template-columns:1fr 1.45fr 1.8fr;gap:12px;align-items:stretch}
+.ec-admin-nav-group{min-width:0;padding:14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,var(--surface),var(--mist));box-shadow:0 5px 15px rgba(27,69,55,.045)}
+.ec-admin-nav-group h2{margin:0 0 11px;color:var(--muted);font:750 .62rem/1.3 Inter,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.ec-admin-nav-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.ec-admin-module-link{display:flex;align-items:center;gap:8px;min-width:0;min-height:42px;padding:7px 8px;border:1px solid transparent;border-radius:9px;background:var(--surface);color:var(--forest);font-size:.69rem;font-weight:600;line-height:1.35;text-decoration:none;transition:transform .15s,border-color .15s,background .15s,color .15s,box-shadow .15s}
+.ec-admin-module-link:hover{transform:translateY(-1px);border-color:var(--notice-border);background:var(--mist);color:var(--forest);box-shadow:0 5px 12px rgba(24,72,55,.08)}
+.ec-admin-module-link.is-active{border-color:var(--forest);background:var(--forest);color:var(--button-text);box-shadow:0 4px 11px rgba(23,72,58,.16)}
+.ec-admin-module-icon{display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px;border-radius:8px;background:var(--mist);color:var(--green);font-size:.85rem}
+.ec-admin-module-icon svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ec-admin-module-link.is-active .ec-admin-module-icon{background:#ffffff24;color:inherit}
+.ec-admin-module-link>span:last-child{min-width:0;overflow-wrap:anywhere}
+.ec-admin-module-link:focus-visible{outline-offset:2px}
+@media(max-width:1120px){.ec-admin-nav-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.ec-admin-nav-group:last-child{grid-column:1/-1}.ec-admin-nav-group:last-child .ec-admin-nav-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.ec-admin-nav-groups{grid-template-columns:minmax(0,1fr)}.ec-admin-nav-group:last-child{grid-column:auto}.ec-admin-nav-group:last-child .ec-admin-nav-links{grid-template-columns:repeat(2,minmax(0,1fr))}.ec-admin-nav-group{padding:12px}.ec-admin-module-link{font-size:.67rem}}
+@media(max-width:420px){.ec-admin-nav-links,.ec-admin-nav-group:last-child .ec-admin-nav-links{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.ec-admin-module-link{transition:none}}

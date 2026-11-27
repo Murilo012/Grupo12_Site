@@ -1,0 +1,32 @@
+﻿@model string
+@{var noite=Model=="ciliar";}
+<svg class="ec-adventure-forest" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="aventura-ceu" x2="0" y2="1"><stop stop-color="@(noite?"#526e70":"#dcebe2")"/><stop offset="1" stop-color="@(noite?"#98ab95":"#eeeeda")"/></linearGradient>
+  <linearGradient id="aventura-solo" x2="0" y2="1"><stop stop-color="@(noite?"#748d73":"#a4bb8c")"/><stop offset="1" stop-color="@(noite?"#526f59":"#7b9c74")"/></linearGradient>
+  <g id="aventura-arvore">
+   <path d="m-13-25 4 196h20l3-199" fill="@(noite?"#6c7158":"#82785a")"/><path d="M2 77-34 27m36 24L36 6" stroke="@(noite?"#6c7158":"#82785a")" stroke-width="11" stroke-linecap="round"/>
+   <path d="M-3-164c-46-7-94 28-88 70-45 16-35 78 9 86-2 50 68 72 99 39 55 15 91-20 79-62 39-34 12-83-21-85-7-29-41-54-78-48Z" fill="@(noite?"#315c4d":"#3d7056")"/>
+   <path d="M-20-137c-36 3-64 31-55 60-31 12-20 57 15 54 4 33 49 35 67 14 33 5 66-14 53-48 22-27-3-61-28-62-13-19-31-24-52-18Z" fill="@(noite?"#52765a":"#638a64")"/>
+   <path d="M-47-83c-14 5-26 15-27 27m42-56q22-16 45-5" stroke="@(noite?"#78936d":"#82a476")" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g id="aventura-moita"><ellipse rx="71" ry="17" fill="@(noite?"#355845":"#477452")"/><path d="M-68 2q-19-42 17-46 12-34 44-16 32-37 62-10 30 6 25 43 35 10 18 31Z" fill="@(noite?"#527859":"#739767")"/><path d="M-42-23q13-10 25-5m25-18q18-10 32 2" stroke="#94ad7c" stroke-width="5" stroke-linecap="round"/></g>
+  <g id="aventura-samambaia"><path d="M0 0Q-7-55 19-98M0 0q-20-54-63-70M0 0q27-48 76-54" stroke="#527a58" stroke-width="4" stroke-linecap="round"/><g fill="#739764"><path d="M4-22q-34-9-25-26 24 0 25 26m3-23q-24-13-15-27 20 3 15 27m5-24q-15-17-2-27 14 8 2 27M-17-30q-26 2-32-14 19-7 32 14m-16-19q-23 2-31-13 19-8 31 13m54 18q13-27 30-20-1 18-30 20m21-14q12-25 29-18 0 18-29 18"/></g></g>
+ </defs>
+ <path fill="url(#aventura-ceu)" d="M0 0h1200v720H0Z"/>
+ <circle cx="870" cy="122" r="48" fill="@(noite?"#ebedcd":"#f8f3d4")"/>
+ @if(noite){<circle cx="889" cy="105" r="46" fill="#5d7875"/><g fill="#e0e6ca" opacity=".65"><circle cx="676" cy="70" r="2"/><circle cx="990" cy="84" r="2"/><circle cx="741" cy="143" r="2"/></g>}
+ <path d="M0 260q102-168 217-78t219 2q106-138 210-50t208 31q98-103 216 24l130 56v475H0Z" fill="@(noite?"#769182":"#b7ccba")"/>
+ <path d="M0 323q204-150 405-36 214-130 411-32 227-99 384 8v457H0Z" fill="@(noite?"#69866d":"#97b39b")"/>
+ <g opacity=".67"><use href="#aventura-arvore" transform="translate(215 235) scale(.55)"/><use href="#aventura-arvore" transform="translate(466 190) scale(.52)"/><use href="#aventura-arvore" transform="translate(818 215) scale(.5)"/><use href="#aventura-arvore" transform="translate(1050 260) scale(.7)"/></g>
+ <path d="M0 397q244-110 464-7 267-101 736-38v368H0Z" fill="url(#aventura-solo)"/>
+ <path d="M158 718q30-193 184-225 116-27 253 5t274 20q199-24 331 104v98Z" fill="@(noite?"#889574":"#b8c397")" opacity=".35"/>
+ @if(noite){<path d="M1200 474q-236-17-194 82 31 83-207 164H623q350-106 280-178-48-74 297-80Z" fill="#7ea8a1"/><path d="m1035 529 48 6m-153 96 51-14m-164 62 46-15" stroke="#bdd4c3" stroke-width="5" stroke-linecap="round"/>}
+ <use href="#aventura-arvore" transform="translate(55 229) scale(1.7 2.1)"/><use href="#aventura-arvore" transform="translate(1165 230) scale(1.75 2.2)"/>
+ <use href="#aventura-moita" transform="translate(35 582) scale(1.35)"/><use href="#aventura-moita" transform="translate(1180 555) scale(1.5)"/>
+ <use href="#aventura-moita" transform="translate(309 405) scale(.42)"/><use href="#aventura-moita" transform="translate(964 390) scale(.47)"/>
+ <use href="#aventura-samambaia" transform="translate(117 712) scale(1.55)"/><use href="#aventura-samambaia" transform="translate(1127 714) scale(-1.6 1.6)"/>
+ <g class="ec-adventure-compact-trees"><use href="#aventura-arvore" transform="translate(385 240) scale(.85 2.1)"/><use href="#aventura-arvore" transform="translate(830 200) scale(.85 2.1)"/><use href="#aventura-samambaia" transform="translate(412 712) scale(1.05)"/><use href="#aventura-samambaia" transform="translate(800 712) scale(-1.1 1.1)"/></g>
+ <g stroke="@(noite?"#91a482":"#b5c49a")" stroke-width="4" stroke-linecap="round"><path d="m311 623 4-14m4 17 7-9m388-34 3-13m5 15 7-9m-240 76 4-15m4 15 8-11"/></g>
+ <g fill="@(noite?"#75866b":"#a5b18a")"><ellipse cx="465" cy="605" rx="25" ry="5"/><ellipse cx="805" cy="654" rx="18" ry="4"/></g>
+</svg>

@@ -1,0 +1,11 @@
+@model JornadaJogoViewModel
+@{ViewData["Title"]="Guardião da Cantareira · Safári fotográfico";}
+<link rel="stylesheet" href="~/css/expedicao-fauna.css" asp-append-version="true" />
+<div class="ec-page ec-game-page ec-expedition-page">
+ <a asp-action="Escolher" class="ec-button ec-button-outline ec-back-button">Escolher outra dinâmica</a>
+ <span class="ec-eyebrow">Desafio 02 · Busca visual</span><h1>Safári fotográfico</h1>
+ <p class="ec-lead">Sete registros escondidos na floresta. Encontre um animal, toque para enquadrar e fotografe seu comportamento.</p>
+ <button class="ec-motion-toggle" type="button" data-game-motion-toggle hidden>Animações</button>
+ <div id="atividade" data-game="fotografia" data-attempt="@Model.Tentativa.Id"><partial name="_Fotografia" model="Model" /></div>
+</div>
+@section Scripts {<script src="~/js/jornada-jogos.js" asp-append-version="true"></script><script src="~/js/expedicao-fauna.js" asp-append-version="true"></script>}

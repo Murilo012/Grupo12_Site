@@ -1,0 +1,25 @@
+@model ProgressoJornadaViewModel
+@using TCC_Grupo12_III.Services
+@{var total=Enumerable.Range(1,3).Count(Model.Concluidos.Contains);var atual=Enumerable.Range(1,3).FirstOrDefault(n=>!Model.Concluidos.Contains(n)&&Enumerable.Range(1,n-1).All(Model.Concluidos.Contains));}
+<nav class="ec-journey-track" aria-label="Seu avanço na jornada">
+ <div class="ec-journey-track-heading"><strong>Sua jornada</strong><span>@total de 3 jogos concluídos</span></div>
+ <progress value="@total" max="3" aria-label="Jogos concluídos"></progress>
+ <ol>
+ @for(var n=1;n<=4;n++){
+  var mapa=n==4;var pronto=mapa?(Model.Administrador||total==3):Model.Concluidos.Contains(n);var corrente=!mapa&&n==atual&&Model.Autenticado;
+  var estado=pronto?(mapa?"Desbloqueado":"Concluído"):corrente?(Model.EmAndamento.Contains(n)?"Em andamento":"Disponível"):Model.Autenticado?"Bloqueado":"Entre para jogar";
+  var destino=mapa?Url.Action("Mapa","Jornada"):Url.Action("Index","Jornada")+"#desafio-"+n;
+  <li class="@(pronto?"is-complete":corrente?"is-current":"is-locked")">
+   <a href="@destino" aria-current="@(corrente?"step":null)">
+    <span class="ec-journey-step-icon" aria-hidden="true">
+     @if(pronto&&!mapa){<svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6"/></svg>}
+     else if(mapa){<svg viewBox="0 0 24 24" fill="none"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Zm6-2v16m6-14v16"/></svg>}
+     else if(corrente){<span>@n</span>}
+     else{<svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>}
+    </span>
+    <span class="ec-journey-step-copy"><strong>@(mapa?"Mapa de avistamentos":JornadaService.Titulos[n-1])</strong><span>@estado</span></span>
+   </a>
+  </li>
+ }
+ </ol>
+</nav>

@@ -1,0 +1,72 @@
+@model List<JornadaTentativa>
+@using TCC_Grupo12_III.Services
+@{
+    ViewData["Title"] = "Progresso e conquistas";
+    var feitos = Model.Where(t => t.Aprovada).Select(t => t.Desafio).Distinct().ToHashSet();
+    var etapa = GuardiaoAvatarViewModel.EtapaAtual(feitos);
+    var acesso = new AcessoMapaViewModel(true, User.IsInRole("Admin"), feitos.Count);
+}
+<div class="ec-page">
+    <span class="ec-eyebrow">Seu aprendizado fica com você</span>
+    <h1>Progresso e conquistas</h1>
+    <p class="ec-lead">Cada desafio concluído traz uma recompensa. Elas ficam salvas com seu progresso e continuam disponíveis quando você volta.</p>
+    <div class="ec-grid ec-progress-stats">
+        <div class="ec-card"><div class="ec-stat">@feitos.Count / 3</div><p>Desafios concluídos</p></div>
+        <div class="ec-card"><div class="ec-stat">@Model.Count</div><p>Tentativas iniciadas</p></div>
+        <div class="ec-card"><div class="ec-stat">@(acesso.Liberado ? "Liberado" : "Bloqueado")</div><p>Mapa de avistamentos</p></div>
+    </div>
+    <section class="ec-guardian-summary" aria-labelledby="seu-guardiao">
+        <partial name="_GuardiaoAvatar" model="new GuardiaoAvatarViewModel(etapa)" />
+        <div>
+            <span class="ec-eyebrow">Sua identidade na jornada</span>
+            <h2 id="seu-guardiao">@(new GuardiaoAvatarViewModel(etapa).Titulo)</h2>
+            <p>@(etapa==0?"Você começa como visitante. Cada desafio acrescenta novos equipamentos ao seu visual.":etapa==1?"Binóculos conquistados! Seu visitante já pode observar a fauna com um novo olhar.":etapa==2?"Chapéu e bússola conquistados! Seu explorador mantém os binóculos da primeira etapa.":"Traje de Guardião conquistado! Seu visual está completo e o mapa foi desbloqueado.")</p>
+            <p>"Guardião da Cantareira" é uma conquista educativa da EcoCanta, que representa o compromisso de preservar.</p>
+        </div>
+        <ol class="ec-explorer-steps" aria-label="Evolução do seu visual"><li class="@(etapa==0?"is-current":"")">Visitante</li><li class="@(etapa==1?"is-current":"")">Binóculos</li><li class="@(etapa==2?"is-current":"")">Explorador</li><li class="@(etapa==3?"is-current":"")">Guardião e mapa</li></ol>
+    </section>
+    <section class="ec-rewards-section" aria-labelledby="minhas-recompensas">
+        <div class="ec-section-head"><div><h2 id="minhas-recompensas">Minhas recompensas</h2><p>Do visitante ao guardião: conheça a fauna e conquiste seus equipamentos em ordem.</p></div></div>
+        <div class="ec-grid">
+            @for (var i = 1; i <= 3; i++)
+            {
+                var conquistada = feitos.Contains(i);
+                var descricoes = new[] { "Binóculos para o seu visitante: o primeiro passo como observador.", "Chapéu e bússola somados aos binóculos: seu visual de explorador.", "Traje completo de Guardião da Cantareira e mapa desbloqueado." };
+                <article class="ec-card ec-reward-card @(conquistada ? "is-earned" : "")" data-reward-stage="@i" data-earned="@conquistada.ToString().ToLowerInvariant()">
+                    <span class="ec-pill">@(conquistada ? "✓ Conquistada" : "A conquistar")</span>
+                    <partial name="_GuardiaoAvatar" model="new GuardiaoAvatarViewModel(i,true)" />
+                    <h3>@JornadaService.Recompensas[i - 1]</h3>
+                    <p>@descricoes[i - 1]</p>
+                    <small>@JornadaService.Titulos[i - 1]</small>
+                    @if (i == 3 && acesso.Liberado)
+                    {
+                        <a class="mt-3" asp-action="Mapa">@(acesso.Administrador ? "Abrir mapa como administrador" : "Abrir meu mapa") →</a>
+                    }
+                </article>
+            }
+        </div>
+    </section>
+    <partial name="_AcessoMapa" model="acesso" />
+    <section class="ec-section">
+        <h2>Seu histórico de aprendizagem</h2>
+        @if (Model.Count == 0)
+        {
+            <p class="ec-empty">Sua primeira descoberta está esperando. Comece pelo Detetive da Fauna.</p>
+        }
+        else
+        {
+            <div class="ec-history"><table>
+                <caption>Todas as tentativas, incluindo desafios em andamento.</caption>
+                <thead><tr><th>Desafio</th><th>Início (Brasília)</th><th>Objetivos / acertos</th><th>Aproveitamento</th><th>Situação</th><th>Ação</th></tr></thead>
+                <tbody>
+                    @foreach (var t in Model)
+                    {
+                        <tr><td>@JornadaService.Titulos[t.Desafio - 1]@if(t.Desafio==2&&t.Jogo is not null){<small style="display:block">@VivenciasFaunaService.Nome(t.Jogo.Tipo)</small>}</td><td>@TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(t.IniciadaEm, DateTimeKind.Utc), TimeZoneInfo.FindSystemTimeZoneById("E. South America Standard Time")).ToString("dd/MM/yyyy HH:mm")</td><td>@t.Pontos / @t.Total</td><td>@t.Aproveitamento%</td><td>@(t.Pausada ? "Pausada" : t.ConcluidaEm == null ? "Em andamento" : t.ArquivadaNaAtualizacao ? "Versão anterior encerrada" : t.Aprovada ? "Concluído" : "Revisar")</td><td>@if(t.Jogo?.Tipo=="rastros"){<a class="ec-button ec-button-outline" asp-action="Resultado" asp-route-id="@t.Id">Ver registro</a>}else if(t.Pausada){<form asp-action="Iniciar" method="post"><input type="hidden" name="desafio" value="2"/><input type="hidden" name="modo" value="@t.Jogo!.Tipo"/><button class="ec-button ec-button-outline" type="submit">Retomar</button></form>}else{<a asp-action="@(t.ConcluidaEm == null ? "Jogar" : "Resultado")" asp-route-id="@t.Id">@(t.ConcluidaEm == null ? "Continuar" : "Revisar")</a>}</td></tr>
+                    }
+                </tbody>
+            </table></div>
+        }
+    </section>
+    <a class="ec-button" asp-action="Index">Continuar minha jornada →</a>
+</div>
+

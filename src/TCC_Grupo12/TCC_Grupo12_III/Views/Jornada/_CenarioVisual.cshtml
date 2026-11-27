@@ -1,0 +1,50 @@
+@model JornadaJogoViewModel
+@using TCC_Grupo12_III.Services
+@{
+    var e=Model.Estado;var passo=MissaoPreservacaoService.Passo(Model.Jogo,e);var caso=passo.Etapa==2?Model.Jogo.Resgates[e.ResgateAtual]:null;
+    var errado=passo.Etapa==3&&e.SituacaoIncendio=="consequencia";
+}
+<div class="ec-visual-scene @(Model.Jogo.Versao>=6?"is-harmonia":"") ec-viva-scene ec-mission-scene @(caso is null?"":"is-"+e.SituacaoResgate) @(caso?.Grupo=="mamifero"?"has-mammal":"") @(e.AmeacaEncontrada?"threat-found":"") @(errado?"has-consequence consequence-"+e.EscolhaIncendio:"") @(passo.Etapa==4?"is-extinguished":"")" data-scene-stage="@passo.Etapa" data-rescue-state="@(caso is null?"":e.SituacaoResgate)" data-fire-state="@e.SituacaoIncendio">
+    <div class="ec-visual-stage ec-viva-stage" role="group" aria-label="Cenário interativo da floresta">
+        <img class="ec-forest-scene" src="@(Model.Jogo.Versao>=6?"/img/jogos/cantareira-harmonia.svg":"/img/jogos/cantareira-floresta-v5.jpg")" asp-append-version="true" alt="Ilustração de uma trilha na Mata Atlântica, cercada de árvores e samambaias" draggable="false" />
+        <span class="ec-location-pill"><span aria-hidden="true">●</span> Serra da Cantareira <small>Expedição educativa</small></span>
+        @if(passo.Etapa==1){
+            @for(var slot=0;slot<Model.Jogo.OrdemResiduos.Count;slot++){
+                var m=MissaoPreservacaoService.Materiais.Single(m=>m.Id==Model.Jogo.OrdemResiduos[slot]);
+                if(!e.Objetivos.Contains("reciclagem-"+m.Id)){
+                    <button class="ec-viva-rubbish ec-visual-rubbish ec-viva-slot-@slot" name="alvo" value="@m.Id" type="submit" data-drag-source="@m.Id" data-material-slot="@slot" aria-pressed="false" data-focus-key="residuo-@m.Id" aria-label="Arrastar ou selecionar @m.Nome"><partial name="_ElementoMissao" model="m.Id" /><span>@m.Nome</span></button>
+                }
+            }
+            <div class="ec-viva-collectors" role="group" aria-label="Coletores de reciclagem">
+                @foreach(var m in MissaoPreservacaoService.Materiais){<button type="submit" name="alvo" value="coletor-@m.Id" data-material="@m.Id" data-drop-target="coletor-@m.Id" data-accept="papel garrafa vidro lata" data-focus-key="coletor-@m.Id" aria-label="Coletor de @m.Material, @m.Cor"><partial name="_ElementoMissao" model='@("coletor-"+m.Id)' /><span class="ec-collector-copy"><strong>@m.Material</strong><small>@m.Cor</small></span></button>}
+            </div>
+        }else if(caso is not null){
+            @if(Model.Jogo.Versao>=7){<div class="ec-capture-person ec-viva-villain" role="img" aria-label="Capturador ameaçando o animal com uma rede"><partial name="_PessoaMissao" model='@("traficante")' /></div>}else{<button class="ec-hidden-trapper ec-viva-villain" type="submit" name="alvo" value="ameaca" disabled="@(e.AmeacaEncontrada||e.SituacaoResgate!="observando")" data-focus-key="ameaca" aria-label="Examinar pessoa escondida junto à árvore"><partial name="_PessoaMissao" model='@("traficante")' /></button>}
+            <img class="ec-foreground-trunk" src="@(Model.Jogo.Versao>=6?"/img/jogos/cantareira-harmonia.svg":"/img/jogos/cantareira-floresta-v5.jpg")" asp-append-version="true" alt="" aria-hidden="true" draggable="false" />
+            @if((Model.Jogo.Versao>=7||e.AmeacaEncontrada)&&e.SituacaoResgate!="liberta"){<span class="ec-danger-pill ec-threat-caption">Captura ilegal</span>}
+            @if(caso.Grupo=="ave"||caso.Id=="bugio"){<div class="ec-viva-perch" aria-hidden="true"><svg viewBox="0 0 240 65"><path d="M11 42Q112 52 225 20M176 33l22-25" fill="none" stroke="#605b40" stroke-width="13" stroke-linecap="round"/><path d="M198 11q8-22 28-14-1 23-28 14" fill="#5b945d"/><path d="M18 39q86 9 175-12" fill="none" stroke="#a2966e" stroke-width="3" stroke-linecap="round"/></svg></div>}
+            <div class="ec-viva-bird ec-viva-animal animal-@caso.Id" role="img" aria-label="@caso.Nome @(e.SituacaoResgate=="liberta"?"em liberdade":e.SituacaoResgate=="capturada"?"capturado":"em seu habitat")"><span class="ec-animal-name">@caso.Nome</span><partial name="_AnimalMissao" model="caso.Id" /></div>
+            <svg class="ec-viva-cage" viewBox="0 0 230 200" aria-hidden="true"><path d="M18 181V53Q112-17 210 53v128Z" fill="#384c4380" stroke="#344b45" stroke-width="7"/><path d="M21 80h187M21 140h187M51 40v141m31-153v153M116 20v161m33-153v153m31-139v139" stroke="#a6b4a3" stroke-width="4"/><path d="M15 183h201" stroke="#344b45" stroke-width="10" stroke-linecap="round"/></svg>
+            <div class="ec-viva-ranger" aria-hidden="true"><partial name="_PessoaMissao" model='@("agente")' /><span class="ec-success-pill">Proteção ambiental</span></div>
+            <div class="ec-scene-caption @(e.SituacaoResgate=="liberta"?"is-victory":e.SituacaoResgate=="capturada"?"is-error":"")">
+                @(e.SituacaoResgate switch{"liberta"=>$"✓ Você venceu! {caso.Nome} em liberdade.","capturada"=>"✕ Animal capturado. Tente mudar esse final.","correta"=>"✓ Acertou! Peça ajuda para proteger o animal.",_=>Model.Jogo.Versao>=7?"Animal em perigo de captura. Ajude a protegê-lo!":e.AmeacaEncontrada?"Ameaça encontrada. Vamos proteger a fauna!":"Observe com atenção. Alguém está escondido…"})
+            </div>
+        }else{
+            <div class="ec-viva-fire" role="img" aria-label="@(passo.Etapa==4?"Fogo controlado pela brigada":"Fogo e fumaça na vegetação")"><span class="ec-fire-fuel" aria-hidden="true"><svg viewBox="0 0 160 65"><path d="M5 55q23-26 53-13 40-36 95 12Z" fill="#635f3c"/><path d="m26 51 105-18M58 54l50-33" stroke="#6a5037" stroke-width="9" stroke-linecap="round"/><path d="M47 37q-19-34-31-20 0 24 31 20m59-5q20-34 36-19-8 23-36 19" fill="#8c7244"/></svg></span><partial name="_ElementoMissao" model='@("fogo")' /></div>
+            <div class="ec-visual-visitor @(e.Objetivos.Contains("incendio-seguranca")?"is-safe":"")" aria-hidden="true"><partial name="_PessoaMissao" model='@("visitante")' />@if(errado){<span class="ec-wrong-equipment"><partial name="_ElementoMissao" model="e.EscolhaIncendio" /></span>}<span class="ec-person-label">Você</span></div>
+            @if(errado){
+                <div class="ec-fire-front ec-fire-front-a" aria-hidden="true"><partial name="_ElementoMissao" model='@("fogo")' /></div><div class="ec-fire-front ec-fire-front-b" aria-hidden="true"><partial name="_ElementoMissao" model='@("fogo")' /></div>
+                <svg class="ec-charred-plants" viewBox="0 0 320 160" aria-hidden="true"><path d="M10 144q66-73 155-45 87-57 148 39Z" fill="#534f3e"/><path d="M76 137Q59 79 81 25m-7 63L36 60m43-5 36-32m77 114q-14-61 11-108m-8 69 38-33m-36 1-29-31" stroke="#4b4238" stroke-width="13" stroke-linecap="round"/><path d="M40 65q-25-37-12-49 29 11 33 47M109 34q-2-28 18-29 20 25-18 29M234 68q6-32 28-31 12 24-28 31" fill="#776753"/></svg>
+                <div class="ec-fleeing-animal" aria-hidden="true"><partial name="_AnimalMissao" model='@("saira")' /></div>
+                <span class="ec-consequence-symbol" aria-hidden="true"><partial name="_IlustracaoOpcao" model='@(e.EscolhaIncendio=="filmar"?"tempo":"risco")' /></span>
+                <div class="ec-scene-caption is-error"><strong>✕ @(e.EscolhaIncendio=="filmar"?"Ajuda atrasada":e.EscolhaIncendio=="agua"?"Fogo avançando":"Calor e fumaça")</strong><span>@(e.EscolhaIncendio=="filmar"?"A fumaça se espalha. Os animais precisam fugir.":"O visitante se expôs e mais vegetação foi atingida.")</span></div>
+            }else if(passo.Etapa==4){
+                <div class="ec-viva-brigade" aria-hidden="true"><partial name="_PessoaMissao" model='@("brigadista")' /></div><partial name="_JatoAguaMissao" /><div class="ec-scene-caption is-victory">✓ Brigada no local. Você protegeu a floresta!</div>
+            }else if(e.Objetivos.Contains("incendio-risco")){
+                @if(!e.Objetivos.Contains("incendio-seguranca")){<button class="ec-safe-point" type="submit" name="alvo" value="seguro" data-focus-key="seguro"><partial name="_IlustracaoOpcao" model='@("seguro")' /><span>Ponto seguro</span></button>}
+                <div class="ec-scene-caption">@(e.Objetivos.Contains("incendio-seguranca")?"✓ Você está em segurança. Peça ajuda!":"Boa escolha! Afaste-se do fogo e da fumaça.")</div>
+            }else{<div class="ec-scene-caption">Você avistou o incêndio. O que vai fazer?</div>}
+        }
+    </div>
+    <partial name="_PainelVisual" model="Model" />
+</div>

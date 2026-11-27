@@ -1,0 +1,83 @@
+@model JornadaJogoViewModel
+@using TCC_Grupo12_III.Services
+@using System.Text.Json
+@{
+ ViewData["Title"]="Guardião da Cantareira · Tabuleiro dos Hábitos";
+ var jogo=Model.Jogo;var e=Model.Estado;var fotos=jogo.FotosHabitos.ToDictionary(f=>f.Id);var fechado=Model.Tentativa.ConcluidaEm is not null;
+ var etapa=TabuleiroHabitosService.EtapaAtual(jogo,e);if(etapa=="")etapa="convivencia";
+
+ var config=new{revisao=e.Revisao,conexoes=e.ConexoesHabitos,pontos=Model.Tentativa.Pontos,total=Model.Tentativa.Total,concluida=Model.Tentativa.Aprovada};
+}
+<link rel="stylesheet" href="~/css/tabuleiro-habitos.css" asp-append-version="true" />
+<div class="ec-page ec-habits-page">
+ <a class="ec-button ec-button-outline ec-back-button" asp-action="Index">Voltar para a jornada</a>
+ <span class="ec-eyebrow">Desafio 02 · Guardião da Cantareira</span>
+ <div class="ec-habits-intro"><div><h1>Tabuleiro dos Hábitos</h1><p class="ec-lead">Três animais, três etapas. Conecte as fotografias para conhecer sua alimentação, locomoção e convivência.</p></div><button class="ec-motion-toggle" type="button" data-game-motion-toggle hidden>Animações</button></div>
+ @if(jogo.Versao<3&&!fechado){<div class="ec-notice"><p>Esta é uma partida anterior, com seu progresso preservado. A edição atual tem três animais diferentes e avança por etapas.</p><form asp-action="Iniciar" method="post"><input type="hidden" name="desafio" value="2"/><input type="hidden" name="atualizar" value="true"/><button class="ec-button ec-button-outline" type="submit">Jogar com os três novos animais</button></form></div>}
+ <div id="atividade" data-game="habitos" data-attempt="@Model.Tentativa.Id">
+ <form asp-action="Agir" method="post" data-habits-form>
+  <input type="hidden" name="id" value="@Model.Tentativa.Id"/><input type="hidden" name="revisao" value="@e.Revisao"/>
+  <script type="application/json" data-habits-config>@Html.Raw(JsonSerializer.Serialize(config,new JsonSerializerOptions(JsonSerializerDefaults.Web)))</script>
+  <div class="ec-habits-worktop">
+   <div class="ec-habits-toolbar"><div><strong data-habits-stage-title tabindex="-1">O que cada animal come?</strong><span data-habits-stage-description>Conecte um alimento a cada animal. A mesma foto pode ser usada novamente.</span></div><div class="ec-habits-total"><strong data-habits-count>@Model.Tentativa.Pontos / @Model.Tentativa.Total</strong><small>conexões</small><progress value="@Model.Tentativa.Pontos" max="@Model.Tentativa.Total" aria-label="Conexões concluídas" data-habits-progress></progress></div></div>
+   <nav class="ec-habits-stages" aria-label="Etapas do tabuleiro">
+    @for(var i=0;i<TabuleiroHabitosService.Categorias.Length;i++){var c=TabuleiroHabitosService.Categorias[i];<button type="button" data-habits-stage="@c" aria-label="Etapa @(i+1): @TabuleiroHabitosService.Categoria(c)" aria-current="@(c==etapa?"step":null)"><span data-stage-symbol>@(i+1)</span><span><strong><span class="ec-stage-full">@TabuleiroHabitosService.Categoria(c)</span><span class="ec-stage-short">@(c=="alimentacao"?"Alimento":c=="locomocao"?"Mover":"Conviver")</span></strong><small data-stage-count></small></span></button>}
+   </nav>
+   <p class="ec-habits-stage-notice" data-habits-stage-notice role="status" hidden>Escolha uma foto e toque no espaço do animal, ou arraste até ele.</p>
+   <div class="ec-habits-mobile-tabs" role="tablist" aria-label="Animal do tabuleiro" data-habits-tabs>
+    @for(var i=0;i<jogo.AnimaisHabitos.Count;i++){var a=jogo.AnimaisHabitos[i];<button type="button" role="tab" aria-selected="@(i==0?"true":"false")" aria-controls="habitos-animal-@a.Id" id="habitos-tab-@a.Id" tabindex="@(i==0?0:-1)" data-habits-animal="@a.Id"><img src="@fotos[a.Foto].Imagem" alt="" width="36" height="36"/><span>@(a.Id=="bugio"?"Bugio":a.Nome)</span><span class="ec-habits-tab-check" hidden aria-hidden="true">✓</span></button>}
+   </div>
+   <div class="ec-habits-table">
+    <div class="ec-habits-boards">
+     @foreach(var a in jogo.AnimaisHabitos){var cont=a.Necessidades.Count(n=>e.ConexoesHabitos.ContainsKey(a.Id+"-"+n.Id));var foto=fotos[a.Foto];
+      <section class="ec-habits-animal @(cont==a.Necessidades.Count?"is-complete":"")" id="habitos-animal-@a.Id" data-habits-board="@a.Id" data-animal-name="@a.Nome" aria-labelledby="habitos-titulo-@a.Id">
+       <figure class="ec-habits-portrait"><img src="@foto.Imagem" alt="@a.Nome" width="400" height="260" draggable="false"/><figcaption><a href="@foto.Fonte" target="_blank" rel="noopener">@foto.Autor</a> · <a href="@foto.LicencaUrl" target="_blank" rel="noopener">@foto.Licenca</a></figcaption></figure>
+       <div class="ec-habits-animal-heading"><h2 id="habitos-titulo-@a.Id">@a.Nome</h2><em>@a.Cientifico</em>@if(!string.IsNullOrEmpty(a.Conservacao)){<small class="ec-habits-status">@a.Conservacao</small>}<span data-habits-animal-count>@cont de @a.Necessidades.Count conexões</span></div>
+       <div class="ec-habits-slots">
+       @foreach(var n in a.Necessidades){var destino=a.Id+"-"+n.Id;var peca=e.ConexoesHabitos.TryGetValue(destino,out var linkedId)?jogo.PecasHabitos.SingleOrDefault(p=>p.Id==linkedId):null;
+        <button class="ec-habits-slot @(peca is null?"":"is-filled")" type="button" data-habits-slot="@destino" data-category="@n.Id" data-lesson="@n.Aprendizado" aria-label="@a.Nome: @n.Nome@(peca is null?", espaço vazio":", "+peca.Nome+", concluído")" aria-describedby="habitos-instrucao" hidden="@(n.Id!=etapa)" disabled="@fechado">
+         <span class="ec-habits-slot-photo" data-slot-photo>@if(peca is not null){<partial name="_FotosHabitos" model="peca.Fotos.Select(id=>fotos[id]).ToList()"/>}else{<span class="ec-habits-slot-plus" aria-hidden="true">+</span>}</span>
+         <span class="ec-habits-slot-copy"><strong>@n.Nome</strong><span data-slot-value>@(peca?.Nome??"Toque para conectar")</span></span><span class="ec-habits-slot-check" aria-hidden="true">✓</span>
+        </button>
+       }
+       </div>
+       <div class="ec-habits-animal-footer"><span data-habits-animal-done hidden="@(cont<a.Necessidades.Count)">✓ Hábitos conectados</span><p class="ec-habits-protect" data-habits-protect hidden="@(cont<a.Necessidades.Count)">@a.Preservacao</p><a class="ec-button ec-button-outline" asp-controller="Especies" asp-action="Detalhe" asp-route-id="@a.EspecieId" target="_blank" rel="noopener">Ficha educativa</a></div>
+      </section>
+     }
+    </div>
+    <aside class="ec-habits-bank" aria-labelledby="pecas-titulo">
+     <div class="ec-habits-bank-heading"><h2 id="pecas-titulo" tabindex="-1">Escolha uma foto</h2><p data-habits-bank-help hidden>Toque na foto e depois no espaço do animal.</p></div>
+     <p id="habitos-instrucao" class="ec-habits-selection" data-habits-selection role="status">Escolha uma foto abaixo. Depois, toque no espaço do animal.</p>
+     <button class="ec-habits-cancel" type="button" data-habits-cancel hidden>Cancelar seleção</button>
+     <div class="ec-habits-pieces">
+      @foreach(var p in jogo.PecasHabitos){
+       <div class="ec-habits-piece-wrap" data-piece-category="@p.Categoria" hidden="@(p.Categoria!=etapa)">
+        <button type="button" class="ec-habits-piece" data-habits-piece="@p.Id" data-category="@p.Categoria" data-piece-name="@p.Nome" aria-pressed="false" aria-label="Selecionar @p.Nome. Arraste com o mouse ou pela alça no celular." aria-describedby="habitos-instrucao" disabled="@fechado">
+         <partial name="_FotosHabitos" model="p.Fotos.Select(id=>fotos[id]).ToList()"/>
+         <span class="ec-habits-piece-title">@p.Nome<span class="ec-habits-grip" data-piece-grip aria-hidden="true"><svg viewBox="0 0 16 20" fill="currentColor"><circle cx="5" cy="5" r="1.6"/><circle cx="11" cy="5" r="1.6"/><circle cx="5" cy="10" r="1.6"/><circle cx="11" cy="10" r="1.6"/><circle cx="5" cy="15" r="1.6"/><circle cx="11" cy="15" r="1.6"/></svg></span></span>
+        </button>
+
+       </div>
+      }
+     </div>
+
+
+     <a class="ec-habits-credit" href="#fontes-tabuleiro">Créditos das fotografias</a>
+    </aside>
+   </div>
+  </div>
+  <div class="ec-habits-complete" data-habits-complete hidden="@(!Model.Tentativa.Aprovada)"><div><strong>Tabuleiro completo!</strong><p>Você conectou os hábitos de @jogo.AnimaisHabitos.Count espécies. Seu chapéu e sua bússola estão conquistados.</p></div><a class="ec-button" asp-action="Resultado" asp-route-id="@Model.Tentativa.Id">Ver minha conquista</a></div>
+  <div class="ec-habits-error" role="alert" data-habits-error hidden><p>Não foi possível confirmar a conexão. Retome a última versão salva do tabuleiro.</p><button class="ec-button ec-button-outline" type="button" data-habits-reload>Retomar tabuleiro</button></div>
+  <p class="ec-habits-save" data-habits-save>Progresso salvo · sem limite de tempo</p>
+ </form>
+ </div>
+ <noscript><p class="ec-notice">Ative o JavaScript para movimentar as peças do tabuleiro.</p></noscript>
+ <p class="ec-habits-note">As categorias estaduais exibidas seguem a <a href="@TabuleiroHabitosService.ListaSP" target="_blank" rel="noopener">lista de São Paulo de 2018</a>. Quase ameaçado não é uma categoria de ameaça. Cada avaliação se refere à sua região e data.</p>
+ <p class="ec-habits-note">As fotos representam categorias de hábitos e alimentos. Na floresta, observe à distância e deixe os animais buscarem seu alimento naturalmente.</p>
+ <details class="ec-habits-references" id="fontes-tabuleiro"><summary>Fotografias e fontes do aprendizado</summary>
+  <p>As fotografias representam espécies e categorias de hábitos. Não são avistamentos publicados pelos estudantes. A montagem “Em grupo” reúne fotos de indivíduos, sem afirmar que foram registrados juntos. O inseto ilustra uma categoria de alimento, sem afirmar ocorrência dessa espécie de inseto na Cantareira.</p>
+  <ul>@foreach(var f in jogo.FotosHabitos){<li><a href="@f.Fonte" target="_blank" rel="noopener">@f.Nome</a> — @f.Autor · <a href="@f.LicencaUrl" target="_blank" rel="noopener">@f.Licenca</a>. Miniatura do Commons; enquadramento por CSS.</li>}</ul>
+  <h2>Referências sobre os hábitos</h2><ul>@foreach(var a in jogo.AnimaisHabitos){<li><a href="@a.Fonte" target="_blank" rel="noopener">@a.Nome — hábitos e conservação</a></li>}<li><a href="@TabuleiroHabitosService.PlantasCateto" target="_blank" rel="noopener">Estudo sobre a alimentação do cateto</a></li><li><a href="@TabuleiroHabitosService.Presas" target="_blank" rel="noopener">Embrapa — alimentação da jaguatirica</a></li></ul>
+ </details>
+</div>
+@section Scripts {<script src="~/js/jornada-jogos.js" asp-append-version="true"></script><script src="~/js/tabuleiro-habitos.js" asp-append-version="true"></script>}

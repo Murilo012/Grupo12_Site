@@ -1,0 +1,40 @@
+@model JornadaJogoViewModel
+@using TCC_Grupo12_III.Services
+@{
+    var e=Model.Estado;var passo=MissaoPreservacaoService.Passo(Model.Jogo,e);var caso=passo.Etapa==2?Model.Jogo.Resgates[e.ResgateAtual]:null;
+}
+<aside class="ec-visual-panel ec-viva-panel ec-scene-panel" aria-label="Ações e descobertas da missão">
+    @if(passo.Etapa==1){
+        <span class="ec-eyebrow">Coleta seletiva</span><h3>Cada material tem seu lugar.</h3><p>Arraste o resíduo até o coletor.</p>
+        <ul class="ec-material-key">@foreach(var m in MissaoPreservacaoService.Materiais){<li data-material="@m.Id"><span aria-hidden="true"></span><strong>@m.Material</strong><small>@m.Cor</small></li>}</ul>
+        <span class="ec-mini-tip">Também vale selecionar e tocar no destino.</span>
+    }else if(caso is not null){
+        <span class="ec-eyebrow">Encontro @(e.ResgateAtual+1) de @Model.Jogo.Resgates.Count · @(caso.Grupo=="ave"?"Ave":"Mamífero")</span><h3>@caso.Nome</h3>
+        @if(Model.Jogo.Versao<7&&e.SituacaoResgate=="observando"&&!e.AmeacaEncontrada){
+            <div class="ec-discover-art" aria-hidden="true"><partial name="_IlustracaoOpcao" model='@("procurar")' /></div><h4>Encontre a ameaça.</h4><p>Alguém está escondido com uma rede de captura. Toque nessa pessoa.</p>
+        }else if(e.SituacaoResgate=="observando"){
+            <p class="ec-visual-question" id="pergunta-resgate">@caso.Pergunta</p><div class="ec-picture-options ec-viva-options" role="group" aria-labelledby="pergunta-resgate">
+                @foreach(var o in caso.Opcoes){<button type="submit" name="alvo" value="@o.Id" data-focus-key="resposta-@o.Id"><partial name="_IlustracaoOpcao" model="o.Ilustracao" /><span>@o.Texto</span></button>}
+            </div><details class="ec-visual-clue"><summary>Ver uma pista</summary><p>@caso.Dica</p></details>
+        }else if(e.SituacaoResgate=="capturada"){
+            <span class="ec-result-icon is-error" aria-hidden="true">✕</span><h4>Resposta incorreta.</h4><p>@caso.Explicacao</p><button class="ec-button" type="submit" data-focus-key="repetir-resgate">Tentar de novo</button>
+        }else if(e.SituacaoResgate=="correta"){
+            <span class="ec-result-icon" aria-hidden="true">✓</span><h4>Resposta correta!</h4><details class="ec-visual-clue"><summary>O que aprendi</summary><p>@caso.Explicacao</p></details>@if(Model.Jogo.Versao>=6){<partial name="_DiscadorMissao" model='@("resgate")' />}else{<button class="ec-help-action ec-button" type="submit" data-focus-key="pedir-ajuda">Chamar proteção ambiental</button>}
+        }else{
+            <span class="ec-result-icon" aria-hidden="true">✓</span><h4 data-rescue-victory tabindex="-1">Você venceu este resgate!</h4><p><strong>@caso.Nome em liberdade.</strong></p><button class="ec-button" type="submit" data-focus-key="continuar-resgate">@(e.ResgateAtual+1<Model.Jogo.Resgates.Count?"Próximo encontro":"Seguir para o incêndio")</button>
+        }
+    }else if(passo.Etapa==3&&!e.Objetivos.Contains("incendio-risco")){
+        <span class="ec-eyebrow">Fogo na vegetação</span><h3>Qual é sua ação?</h3>
+        @if(e.SituacaoIncendio=="consequencia"){
+            <span class="ec-result-icon is-error" aria-hidden="true">✕</span><h4>Escolha inadequada.</h4><p>@MissaoPreservacaoService.ConsequenciaCurta(e.EscolhaIncendio)</p><button class="ec-button" type="submit" data-focus-key="rever-incendio">Escolher outra ação</button>
+        }else{
+            <p id="pergunta-incendio">Você é visitante, sem treinamento de combate.</p><div class="ec-picture-options ec-fire-choices ec-viva-options" role="group" aria-labelledby="pergunta-incendio">
+                @foreach(var o in Model.Jogo.EscolhasIncendio){<button type="submit" name="alvo" value="@o.Id" data-focus-key="incendio-@o.Id"><partial name="_IlustracaoOpcao" model="o.Ilustracao" /><span>@o.Texto</span></button>}
+            </div>
+        }
+    }else if(passo.Etapa==3){
+        <span class="ec-result-icon" aria-hidden="true">✓</span><h3>Escolha correta!</h3>
+        @if(!e.Objetivos.Contains("incendio-seguranca")){<p>Primeiro, afaste-se.</p><button class="ec-help-action ec-button" type="submit" name="alvo" value="seguro" data-focus-key="acao-seguro"><partial name="_IlustracaoOpcao" model='@("seguro")' /><span>Ir ao ponto seguro</span></button>}
+        else{<p>Você está seguro. Agora peça ajuda.</p>@if(Model.Jogo.Versao>=6){<partial name="_DiscadorMissao" model='@("incendio")' />}else{<button class="ec-button" type="submit" name="alvo" value="brigada" data-focus-key="brigada">Ligar 193</button>}}
+    }else{<span class="ec-result-icon" aria-hidden="true">✓</span><h3>Missão cumprida!</h3><p>A equipe capacitada assumiu o combate.</p><p>Você cuidou da trilha, da fauna e da floresta.</p>}
+</aside>

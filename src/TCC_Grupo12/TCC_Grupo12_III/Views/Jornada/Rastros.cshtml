@@ -1,0 +1,5 @@
+@model JornadaJogoViewModel
+@{ViewData["Title"]="Guardião da Cantareira · Rastros da Floresta";}
+<link rel="stylesheet" href="~/css/vivencias-fauna.css" asp-append-version="true" />
+<div class="ec-page ec-game-page ec-vivencia-page"><a class="ec-button ec-button-outline ec-back-button" asp-action="Escolher">Escolher outra dinâmica</a><span class="ec-eyebrow">Desafio 02 · Investigação ambiental</span><h1>Rastros da Floresta</h1><p class="ec-lead">Quem passou por aqui? Examine os vestígios, anote evidências e reconstrua o percurso para descobrir o animal.</p><button class="ec-motion-toggle" type="button" data-game-motion-toggle hidden>Animações</button><div id="atividade" data-game="rastros" data-attempt="@Model.Tentativa.Id"><partial name="_Rastros" model="Model" /></div></div>
+@section Scripts {<script src="~/js/jornada-jogos.js" asp-append-version="true"></script><script src="~/js/vivencias-fauna.js" asp-append-version="true"></script>}

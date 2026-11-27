@@ -1,0 +1,25 @@
+@model List<TCC_Grupo12_III.Models.JornadaTentativa>
+@using TCC_Grupo12_III.Services
+@inject JornadaService Jornada
+@{
+ ViewData["Title"]="Sua jornada de aprendizagem";
+ var logado=User.Identity?.IsAuthenticated==true;
+ var aprovados=Model.Where(t=>t.Aprovada).Select(t=>t.Desafio).Distinct().ToHashSet();
+ var trilha=new ProgressoJornadaViewModel(logado,User.IsInRole("Admin"),aprovados,Model.Where(t=>t.ConcluidaEm==null).Select(t=>t.Desafio).ToHashSet());
+}
+<div class="ec-page"><span class="ec-eyebrow">Conheça · Reflita · Preserve</span><h1>Pequenas descobertas.<br />Uma grande missão.</h1><p class="ec-lead">Estude as fichas, pratique e descubra como suas escolhas ajudam a proteger a Cantareira. Explore as cartas, observe os hábitos da fauna e cumpra as missões no cenário.</p>
+@if(ViewBag.Bloqueado==true){<div class="ec-notice" role="status">O mapa completo é liberado após a conclusão dos três desafios. Seu progresso fica salvo na sua conta.</div>}
+<partial name="_ProgressoJornada" model="trilha" />
+<div class="ec-grid">
+@for(var i=1;i<=3;i++){
+ var liberado=logado&&Jornada.PodeIniciar(User,i);
+ var descricoes=new[]{"Vire os flashcards, conheça as fichas e associe fotografias aos nomes das espécies.","Conecte fotografias de alimentos, locomoção e convivência. Conheça três novos animais: complete a alimentação, siga para a locomoção e descubra como convivem.","Separe resíduos, proteja aves e mamíferos e chame a brigada para proteger a floresta."};
+ <article id="desafio-@i" class="ec-card ec-journey-card"><img class="ec-journey-card-image" src="@(i == 1 ? "/img/especies/saira-sete-cores.jpg" : i == 2 ? "/img/habitos/sagui-grupo.jpg" : "/img/jogos/cantareira-harmonia.svg")" alt="@(i == 1 ? "Saira-sete-cores" : i == 2 ? "Saguis-da-serra-escuros em grupo" : "Ilustracao da Mata Atlantica na Cantareira")" loading="lazy" width="720" height="360" /><div class="ec-step"><span>@(i.ToString("00"))</span>@(aprovados.Contains(i)?"Concluído":liberado?"Disponível":"Próxima descoberta")</div><h2 style="font-size:1.3rem;margin-top:25px">@(i==2?"Tabuleiro dos Hábitos":JornadaService.Titulos[i-1])</h2>@if(i==2){<small>Guardião da Cantareira · Tabuleiro fotográfico</small>}<p>@descricoes[i-1]</p><p><small>Conquista: @JornadaService.Recompensas[i-1].</small></p>
+ @if(!logado){<a class="ec-button" asp-controller="Login" asp-action="Index">Entrar para começar</a>}
+ else if(liberado){<form asp-action="Iniciar" method="post"><input type="hidden" name="desafio" value="@i" /><button class="ec-button" type="submit">@(aprovados.Contains(i)?"Praticar novamente":"Começar ou continuar") →</button></form>}
+ else{<span class="ec-lock">Conclua o desafio @(i-1) para desbloquear.</span>}
+ </article>
+}
+</div>
+<partial name="_AcessoMapa" model='new AcessoMapaViewModel(logado, User.IsInRole("Admin"), aprovados.Count)' />
+<div class="ec-actions"><a class="ec-button ec-button-outline" asp-controller="Especies" asp-action="Index">Revisar as fichas educativas</a>@if(logado){<a class="ec-button ec-button-outline" asp-action="Progresso">Ver progresso e tentativas</a>}</div></div>

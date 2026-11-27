@@ -1,0 +1,19 @@
+@model string
+@if(Model is "garrafa" or "lata" or "radio"){<partial name="_IconeMissao" model="Model" />}else{
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" aria-hidden="true" focusable="false">
+@switch(Model){
+case "posto":<path d="M21 46h78v61H21Z" fill="#d8cba4" stroke="#5a7656" stroke-width="3"/><path d="m11 46 49-32 49 32Z" fill="#527952"/><path d="M35 68h22v39H35Z" fill="#8a8160"/><path d="M68 62h18v17H68Z" fill="#acc8b5" stroke="#5a7656" stroke-width="2"/> break;
+case "extintor":<path d="M43 31h34v72H43Z" fill="#af5748" stroke="#654e40" stroke-width="3"/><path d="M51 22h18v11H51Zm8-12v11m1-6h27" stroke="#53675c" stroke-width="5"/><path d="M73 26q32 0 22 61" fill="none" stroke="#53675c" stroke-width="5"/><rect x="50" y="47" width="20" height="28" rx="3" fill="#f0e6cb"/>break;
+case "agua":<path d="M26 40h68l-10 65H36Z" fill="#86b7bd" stroke="#527d82" stroke-width="3"/><path d="M31 40q0-38 58 0" fill="none" stroke="#527d82" stroke-width="4"/><path d="M38 57h44" stroke="#e2efdf" stroke-width="4"/>break;
+case "filmar":<rect x="33" y="9" width="54" height="104" rx="9" fill="#567165"/><rect x="40" y="24" width="40" height="68" rx="3" fill="#d8e5cc"/><circle cx="60" cy="101" r="4" fill="#d8e5cc"/><circle cx="60" cy="54" r="12" stroke="#a76b50" stroke-width="3"/>break;
+case "papel":<path d="M28 12h46l18 19v77H28Z" fill="#fffdf2" stroke="#647e7c" stroke-width="3"/><path d="M74 12v20h18M39 48h39M39 62h39M39 76h32M39 90h25" stroke="#8ca2a0" stroke-width="3"/> break;
+case "vidro":<path d="M43 15h34v30l10 12v47q-27 10-54 0V57l10-12Z" fill="#b2dcc1" stroke="#487c60" stroke-width="3"/><path d="M42 10h36v12H42Z" fill="#678c66"/><path d="M41 64v30" stroke="#f0faf1" stroke-width="5" stroke-linecap="round"/> break;
+case "coletor-papel":case "coletor-garrafa":case "coletor-vidro":case "coletor-lata":<path d="M27 33h66l-7 72H34Z" fill="var(--collector-color)" stroke="#325446" stroke-width="3"/><path d="M21 24h78v15H21ZM46 14h28v10H46Z" fill="var(--collector-color)" stroke="#325446" stroke-width="3"/><path d="M46 53v35m14-35v35m14-35v35" stroke="var(--collector-ink)" stroke-width="4" stroke-linecap="round"/> break;
+case "alerta":<path d="m60 12 49 90H11Z" fill="#edc86c" stroke="#8a6545" stroke-width="4" stroke-linejoin="round"/><path d="M60 41v30" stroke="#5e4830" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="87" r="4" fill="#5e4830"/> break;
+case "seguro":<rect x="12" y="12" width="96" height="96" rx="16" fill="#dcedcf" stroke="#426d54" stroke-width="4"/><path d="m34 62 19 18 35-41" stroke="#426d54" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>break;
+case "visitante":case "brigadista":
+    <circle cx="59" cy="25" r="17" fill="#c69773"/><path d="M34 52q25-12 50 0v38H34Z" fill="@(Model=="brigadista"?"#d39b4f":"#6f9d77")" stroke="#426350" stroke-width="3"/><path d="M46 89v26m26-26v26" stroke="#426350" stroke-width="11" stroke-linecap="round"/><path d="m33 55-14 25m66-25 15 25" stroke="#c69773" stroke-width="8" stroke-linecap="round"/>
+    <path d="M34 18h50m-41-2 6-11h23l5 11" stroke="#6c7853" stroke-width="6" stroke-linecap="round"/>break;
+case "fogo":<g class="ec-fire-smoke" fill="#8f9d91" opacity=".8"><ellipse cx="50" cy="26" rx="25" ry="17"/><ellipse cx="76" cy="13" rx="24" ry="13"/><ellipse cx="61" cy="46" rx="19" ry="23"/></g><g class="ec-fire-flames"><path d="M23 99c-8-24 11-29 20-52 13 11 10 18 18 23 11-17 9-30 7-42 29 34 43 46 33 69-17 22-61 24-78 2Z" fill="#d07c45"/><path d="M44 103q-8-15 13-36c2 15 20 21 14 36-5 9-22 9-27 0" fill="#f2cf76"/></g>break;
+}
+</svg>}

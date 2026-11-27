@@ -1,0 +1,41 @@
+@model JornadaJogoViewModel
+@using System.Globalization
+@using TCC_Grupo12_III.Services
+@{var e=Model.Estado;var cena=Model.Jogo.Cenas[e.CenaAtual];var pronto=cena.Animais.All(a=>e.Objetivos.Contains("foto-"+a.Id));var album=Model.Jogo.Cenas.SelectMany(c=>c.Animais).Where(a=>e.Objetivos.Contains("foto-"+a.Id)).ToList();}
+<partial name="_EstadoJogo" model="Model" />
+<form asp-action="Agir" method="post" data-game-form class="ec-photo-form">
+ <input type="hidden" name="id" value="@Model.Tentativa.Id"/><input type="hidden" name="revisao" value="@e.Revisao"/><input type="hidden" name="alvo" value=""/>
+ <fieldset disabled="@(Model.Tentativa.ConcluidaEm is not null)"><legend class="visually-hidden">Busca de animais em @cena.Titulo</legend>
+  <div class="ec-photo-layout">
+   <div class="ec-photo-scene" data-photo-scene data-habitat="@cena.Id" role="group" aria-label="Cenário de busca visual: @cena.Titulo">
+    <partial name="_FlorestaExpedicao" model="cena.Id" />
+    <span class="ec-habitat-label">@cena.Titulo<small>Habitat @(e.CenaAtual+1) de @Model.Jogo.Cenas.Count · Cena ilustrativa</small></span>
+    @foreach(var a in cena.Animais){var registrada=e.Objetivos.Contains("foto-"+a.Id);
+     <button class="ec-hidden-fauna @(registrada?"is-photographed":"")" type="button" data-photo-target="@a.Id" data-habit="@a.Habito" aria-pressed="false" aria-label="@(registrada?$"Registro salvo de {a.Nome}":a.Pista)" style="--x:@a.X.ToString(CultureInfo.InvariantCulture)%;--y:@a.Y.ToString(CultureInfo.InvariantCulture)%;--size:@a.Tamanho.ToString(CultureInfo.InvariantCulture)%" disabled="@registrada" data-focus-key="foto-@a.Id">
+      <partial name="_AnimalExpedicao" model="a.Ilustracao" />
+      @if(a.Habito=="folhas"){<svg class="ec-fauna-behavior ec-feeding-hand" viewBox="0 0 240 190" aria-hidden="true"><path d="M95 131q-21-37 31-50" fill="none" stroke="#7d492f" stroke-width="17" stroke-linecap="round"/><path d="M126 82q-3-25 23-19 5 22-23 19Z" fill="#638d53" stroke="#476e43" stroke-width="2"/><path d="m124 87 18-18" stroke="#b6c98a" stroke-width="2"/></svg>}
+      @if(a.Habito=="grupo"){<span class="ec-fauna-companion" aria-hidden="true"><partial name="_AnimalExpedicao" model="a.Ilustracao" /></span>}
+      @if(a.Habito=="voz"){<svg class="ec-fauna-behavior" viewBox="0 0 240 190" aria-hidden="true"><ellipse cx="139" cy="75" rx="10" ry="11" fill="#45372c"/><path d="M161 61q15 13 0 28m13-38q29 23 0 47" fill="none" stroke="#e8e6bd" stroke-width="4" stroke-linecap="round" class="ec-vocal-waves"/></svg>}
+      @if(registrada){<span class="ec-photo-tick" aria-hidden="true">✓</span>}
+     </button>
+    }
+    <div class="ec-photo-reticle" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><span>+</span></div>
+    <span class="ec-photo-scene-tip" data-camera-status aria-live="polite">@(pronto?"Habitat registrado! Seu álbum ganhou novas descobertas.":"Observe entre as folhas e os galhos.")</span>
+   </div>
+   <aside class="ec-camera-panel" aria-label="Câmera e pistas">
+    <span class="ec-eyebrow">Sua câmera · Sem flash</span><h2>@(pronto?"Ótimos registros!":"Olhe com atenção.")</h2>
+    <p>@cena.Descricao</p>
+    <p class="ec-camera-count">@cena.Animais.Count(a=>e.Objetivos.Contains("foto-"+a.Id)) / @cena.Animais.Count registros neste habitat</p>
+    @if(pronto){<div class="ec-observation-won"><span aria-hidden="true">✓</span><p>Você encontrou todos os animais desta cena.</p></div><button class="ec-button" type="submit" name="acao" value="proximo-habitat" data-focus-key="proximo-habitat">Explorar próximo habitat</button>}
+    else{<button class="ec-button ec-camera-shutter" type="submit" name="acao" value="fotografar" data-camera-shutter data-focus-key="fotografar" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5l2-3h4l2 3h5v13H3Z"/><circle cx="12" cy="13" r="4"/></svg>Fotografar animal</button><small class="ec-camera-help">Primeiro toque em um animal no cenário.</small>}
+    <details class="ec-photo-hints"><summary>Preciso de uma pista</summary><ul>@foreach(var a in cena.Animais.Where(a=>!e.Objetivos.Contains("foto-"+a.Id))){<li>@a.Pista</li>}</ul></details>
+    <p class="ec-photo-care">Observe sem tocar, alimentar ou atrair os animais.</p>
+   </aside>
+  </div>
+ </fieldset>
+</form>
+<section class="ec-photo-album" aria-labelledby="meu-album"><div class="ec-section-head"><div><span class="ec-eyebrow">Seu diário de campo</span><h2 id="meu-album">Álbum de descobertas</h2><p>As fotografias revelam hábitos, características e motivos para preservar.</p></div><span>@album.Count / @Model.Tentativa.Total</span></div>
+ @if(album.Count==0){<p class="ec-album-empty">Seu primeiro registro vai aparecer aqui.</p>}
+ <div class="ec-album-grid">@foreach(var a in album){<article class="ec-photo-print"><div class="ec-photo-print-art" aria-hidden="true"><partial name="_AnimalExpedicao" model="a.Ilustracao" /></div><div><h3>@a.Nome</h3><p>@a.Descoberta</p><small>@a.Conservacao</small><a asp-controller="Especies" asp-action="Detalhe" asp-route-id="@a.EspecieId" target="_blank" rel="noopener">Conhecer a ficha</a></div></article>}</div>
+</section>
+<p class="ec-expedition-note">São sete observações de três espécies, em ambientes ilustrados da Mata Atlântica. A ameaça indicada é regional (São Paulo), conforme a <a href="@ExpedicaoFaunaService.ListaSP" target="_blank" rel="noopener">lista estadual de 2018</a>; não equivale à classificação global. <a href="@ExpedicaoFaunaService.Cantareira" target="_blank" rel="noopener">Fauna da Cantareira</a>.</p>

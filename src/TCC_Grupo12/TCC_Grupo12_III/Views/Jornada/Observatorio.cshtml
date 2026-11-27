@@ -1,0 +1,12 @@
+@model JornadaJogoViewModel
+@{ViewData["Title"]="Guardião da Cantareira · Observatório da fauna";}
+<link rel="stylesheet" href="~/css/observatorio.css" asp-append-version="true" />
+<div class="ec-page ec-game-page ec-observatory-page">
+ <a class="ec-button ec-button-outline ec-back-button" asp-action="Index">Voltar para a jornada</a>
+ <span class="ec-eyebrow">Desafio 02 · Observatório da fauna</span><h1>Observe. Descubra. Proteja.</h1>
+ <p class="ec-lead">Prepare sua observação para conhecer os hábitos e as características de cada animal.</p>
+ <button class="ec-motion-toggle" type="button" data-game-motion-toggle hidden aria-pressed="false">Animações</button>
+ <ol class="ec-observe-instructions"><li>Leia as pistas da espécie.</li><li>Ajuste luz, altura e aproximação.</li><li>Registre sem perturbar.</li></ol>
+ <div id="atividade" data-game="observatorio" data-attempt="@Model.Tentativa.Id"><partial name="_Observatorio" model="Model" /></div>
+</div>
+@section Scripts {<script src="~/js/jornada-jogos.js" asp-append-version="true"></script><script src="~/js/observatorio.js" asp-append-version="true"></script>}

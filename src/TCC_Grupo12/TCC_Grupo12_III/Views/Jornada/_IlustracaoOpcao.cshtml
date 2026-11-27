@@ -1,0 +1,86 @@
+@model string
+<svg class="ec-option-art" viewBox="0 0 200 125" fill="none" aria-hidden="true" focusable="false">
+<path d="M0 0h200v125H0Z" fill="#edf4ed"/>
+@switch(Model){
+case "mata-borda":case "mata-copa":case "mata-solo":case "campo":
+    <path d="M0 94q62-20 100 1 48-19 100-3v33H0Z" fill="#c3d7b6"/>
+    @if(Model!="campo"){
+        <path d="M43 96V29m61 67V17m54 79V34" stroke="#928366" stroke-width="7"/>
+        <path d="M15 45q-8-29 28-29t29 33q-26 20-57-4m60-12q-6-31 30-30t28 35q-30 20-58-5m57 18q-6-29 28-28t26 32q-28 19-54-4" fill="#69936b"/>
+        @if(Model=="mata-copa"){<path d="M20 42h161" stroke="#e9cf76" stroke-width="5" stroke-dasharray="7 4"/>}
+        @if(Model=="mata-solo"){<path d="M10 111q60-21 150 0" stroke="#80b6be" stroke-width="10"/>}
+        @if(Model=="mata-borda"){<path d="M134 125V60q24-14 66 9v56Z" fill="#dce5c3"/><path d="m150 105 6-14m17 15 4-12" stroke="#819a68" stroke-width="3"/>}
+    }else{<path d="m35 105 5-18m38 17 4-22m61 22 5-13" stroke="#819a68" stroke-width="4"/>}break;
+case "som-forte":case "som-assobio":case "som-curto":case "som-metalico":
+    <path d="M31 48H18v31h13l22 18V29Z" fill="#6d947c"/>
+    @if(Model=="som-forte"){<path d="M70 45q28 18 0 36m20-52q51 34 0 69m24-85q72 49 0 100" stroke="#5f8d71" stroke-width="7" stroke-linecap="round"/>}
+    else if(Model=="som-curto"){<path d="m81 60 12-16m20 33 11-15m21-7 10-13" stroke="#5f8d71" stroke-width="6" stroke-linecap="round"/>}
+    else{<path d="M73 64q12-42 26 0t27 0 27 0 27 0" stroke="#5f8d71" stroke-width="5"/>}break;
+case "grupo":case "casal":case "sozinho":case "bando-aves":
+    var quantidade=Model=="grupo"?3:Model=="casal"?2:1;
+    @for(var i=0;i<quantidade;i++){<svg x="@(10+i*55)" y="35" width="80" height="65" viewBox="0 0 240 190"><partial name="_AnimalMissao" model='@("cateto")' /></svg>}
+    @if(Model=="bando-aves"){<path d="m95 40 10 5 12-5m4-15 10 5 11-5m10 23 10 5 10-5" stroke="#5a8976" stroke-width="4" stroke-linecap="round"/>}break;
+case "frutos-insetos":
+    <circle cx="57" cy="77" r="23" fill="#c18456"/><path d="m57 55 5-17" stroke="#637a49" stroke-width="4"/><path d="M61 43q11-21 29-10-9 20-29 10" fill="#84a370"/>
+    <ellipse cx="139" cy="72" rx="13" ry="23" fill="#687b55"/><circle cx="139" cy="43" r="11" fill="#53684d"/><path d="m131 40-11-13m26 13 11-13m-30 31-14-6m14 20-16 3m18 10-13 12m37-39 14-6m-14 20 16 3m-18 10 13 12" stroke="#53684d" stroke-width="4" stroke-linecap="round"/>break;
+case "raizes-frutos":
+    <path d="M35 82q1-28 29-36 31-14 39 8-15 20-39 33L42 101Z" fill="#b2946b"/><path d="m53 73 9 10m11-24 9 10" stroke="#8c7654" stroke-width="3"/><circle cx="139" cy="78" r="20" fill="#be855e"/><path d="m139 58 5-15" stroke="#6c8058" stroke-width="4"/><ellipse cx="167" cy="95" rx="10" ry="5" fill="#718962"/>break;
+case "mata":
+    <path d="M0 103Q62 65 114 91t86-6v40H0Z" fill="#c5dac1"/><path d="M38 93V37m63 62V27m58 72V45" stroke="#8d805e" stroke-width="9"/>
+    <path d="M14 49Q3 23 28 17 48-1 65 25q27 10 10 30-24 21-61-6m63-6Q60 19 85 9q29-22 47 9 22 18 1 36-28 19-56-11m55 23q-13-21 8-35 26-17 43 12 16 21-5 32-25 12-46-9" fill="#4b825e"/><path d="m20 37 18-9m49 0 17-7m43 31 16-6" stroke="#95b283" stroke-width="5" stroke-linecap="round"/>
+    break;
+case "asfalto":
+    <path d="M0 89h200v36H0Z" fill="#71807c"/><path d="M2 109h196" stroke="#e5d8a4" stroke-width="4" stroke-dasharray="16 12"/><path d="M17 26h48v65H17Zm63-13h47v78H80Zm62 28h42v50h-42Z" fill="#9daaa3"/><path d="M29 38h9v10h-9Zm15 0h9v10h-9Zm47-11h12v12H91Zm0 26h12v12H91Zm61 3h12v12h-12Z" fill="#dce7dd"/>break;
+case "areia":
+    <circle cx="153" cy="29" r="17" fill="#edcf82"/><path d="M0 84q69-58 139-2 34-17 61-4v47H0Z" fill="#e7d4a5"/><path d="M0 108q74-59 133-4 39-18 67-8v29H0Z" fill="#d1b984"/><path d="m29 94 19-4m96 21 14-3" stroke="#b49d6b" stroke-width="3" stroke-linecap="round"/>break;
+case "gaiola":
+    <path d="M54 105V39Q100-10 146 39v66Z" fill="#d8e3d5" stroke="#667f70" stroke-width="4"/><path d="M75 25v80m25-91v91m25-80v80M55 60h90m-90 28h90" stroke="#91a18d" stroke-width="3"/><path d="M47 108h106" stroke="#667f70" stroke-width="7" stroke-linecap="round"/>break;
+case "frutos-sementes":case "folhas-frutos":
+    @if(Model=="frutos-sementes"){
+        <path d="M71 53q-33-20-40 16-8 35 28 36 31 1 30-31-1-15-18-21" fill="#ce784b"/><path d="M62 54q-2-20 8-27" stroke="#62794b" stroke-width="5"/><path d="M68 32q10-23 28-9-7 20-28 9" fill="#64995c"/>
+        <circle cx="108" cy="77" r="24" fill="#d5a94e"/><circle cx="145" cy="49" r="16" fill="#b87562"/><path d="m139 102 12-20 12 13-12 17Z" fill="#9b7d4e"/><path d="M165 70q23 14 3 28-21-16-3-28" fill="#bc945a"/>
+    }else{
+        <path d="M37 87Q29 28 92 19q18 55-55 68" fill="#619b60"/><path d="m35 98 43-62m-29 43-5-22m18 2 15-2" stroke="#b0c88a" stroke-width="4" stroke-linecap="round"/>
+        <path d="M90 78q-11-46 42-45 13 38-42 45" fill="#8ab06e"/><path d="m83 91 36-43" stroke="#c7dba2" stroke-width="3"/>
+        <circle cx="143" cy="84" r="23" fill="#c47a52"/><path d="m143 63 4-12" stroke="#697f45" stroke-width="4"/>
+    }break;
+case "peixes":
+    <path d="M31 65q40-50 95 0-55 47-95 0m93 0 40-30v60Z" fill="#76a7af"/><path d="m87 46 15-23 10 31m-25 33 13 17 12-25" fill="#528b97"/><circle cx="54" cy="59" r="5" fill="#244e51"/><path d="M72 47q-12 20 0 34m20-26-7 9 8 8" stroke="#c8e0d8" stroke-width="3"/>break;
+case "doces":
+    <path d="m29 67-15-18v38Zm51 0 15-18v38Z" fill="#d39a77"/><rect x="29" y="47" width="51" height="39" rx="12" fill="#c78387"/><path d="m46 48 14 37" stroke="#f3d1b7" stroke-width="7"/>
+    <rect x="114" y="29" width="54" height="70" rx="5" fill="#8e6650"/><path d="M120 48h42m-42 22h42m-21-35v58" stroke="#ba9270" stroke-width="3"/>break;
+case "carne":
+    <path d="M31 75q-4-30 34-35 32-33 66-7 46 22 21 58-19 29-59 10-57 15-62-26" fill="#c18176" stroke="#e7b9a1" stroke-width="9"/><path d="M87 49q35-17 45 8 11 23-14 28-29 2-31-36" fill="#e6bca0"/><path d="m56 61 13 24m-17-6 29-14" stroke="#e8b6a3" stroke-width="3"/>break;
+case "colar":case "pintas":case "listras":case "chifres":
+    <path d="M31 78q-1-45 70-38 31-15 49 5l17 20 19 8-5 19-31 1-20 10H49Z" fill="#717c68"/><path d="m48 93-2 20m29-13v13m67-18 3 18m18-21 4 21" stroke="#4d5d4a" stroke-width="10" stroke-linecap="round"/><path d="m135 44-7-19 17 13m10 6 13-17-2 24" fill="#4d5d4a"/><circle cx="157" cy="61" r="3.5" fill="#f1f0dd"/>
+    @if(Model=="colar"){<path d="M117 42q-7 32 16 58" stroke="#ece9d8" stroke-width="12"/>}
+    @if(Model=="pintas"){<g fill="#344e3e"><circle cx="53" cy="63" r="7"/><circle cx="77" cy="56" r="6"/><circle cx="99" cy="69" r="7"/><circle cx="70" cy="85" r="6"/></g>}
+    @if(Model=="listras"){<path d="m54 45 5 47m22-48 3 48m19-45 7 45" stroke="#344e3e" stroke-width="7"/>}
+    @if(Model=="chifres"){<path d="M141 38q-20-23-13-33m30 35q26-20 18-34" stroke="#b4a375" stroke-width="6" stroke-linecap="round"/>}break;
+case "acao-extintor":case "acao-agua":case "acao-filmar":case "acao-avisar":
+    <path d="M0 105q56-15 110 1 53-15 90-1v20H0Z" fill="#d2dfca"/>
+    <g transform="translate(7 12) scale(.48)"><partial name="_PessoaMissao" model='@("visitante")' /></g>
+    @if(Model!="acao-avisar"){
+        <path d="M144 101q-28-16-9-43l7-19q26 24 21 40 23-12 12-34 41 43-2 59Z" fill="#d78247"/><path d="M148 100q-12-18 7-33 0 17 13 25l-4 12Z" fill="#f2ce73"/>
+        <path d="M77 78h29m-8-8 9 8-9 8" stroke="#8ba18d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    }else{
+        <path d="M152 100q-21-12-7-32l6-15q19 19 15 30 18-9 10-26 30 33-2 45Z" fill="#d78247"/>
+        <path d="M113 94H83m7-8-9 8 9 8" stroke="#629278" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    }
+    @if(Model=="acao-extintor"){<g transform="translate(55 42) scale(.45)"><partial name="_ElementoMissao" model='@("extintor")' /></g>}
+    @if(Model=="acao-agua"){<g transform="translate(52 50) scale(.46)"><partial name="_ElementoMissao" model='@("agua")' /></g>}
+    @if(Model=="acao-filmar"){<g transform="translate(51 15) scale(.42)"><partial name="_ElementoMissao" model='@("filmar")' /></g>}
+    @if(Model=="acao-avisar"){<g><rect x="69" y="16" width="47" height="64" rx="7" fill="#3d7163"/><rect x="75" y="23" width="35" height="47" rx="4" fill="#f8faf0"/><text x="92" y="52" text-anchor="middle" fill="#214f46" font-size="18" font-weight="700" font-family="sans-serif">193</text></g>}
+    break;
+case "procurar":
+    <path d="M0 102q50-32 101-2 53-21 99 2v23H0Z" fill="#c8ddc7"/><path d="M25 90q-15-42 18-48 27-4 26 31 32-3 38 31H21Z" fill="#8eaf83"/><circle cx="112" cy="50" r="31" fill="#e3eedc" stroke="#3e7765" stroke-width="8"/><path d="m136 74 28 28" stroke="#3e7765" stroke-width="13" stroke-linecap="round"/><path d="M104 35q-14 7-15 20" stroke="#fff" stroke-width="6" stroke-linecap="round"/>break;
+case "ajuda":
+    <rect x="41" y="12" width="62" height="101" rx="12" fill="#3e7466"/><rect x="49" y="25" width="46" height="66" rx="5" fill="#f4f7ec"/><path d="M64 40q-10 17 15 32l9-8-13-10-5 5q-5-4-3-8l5-2Z" fill="#6b9980"/><path d="m137 27 35 13-4 45-31 21-31-21-4-45Z" fill="#c2d8ae" stroke="#4c7b5c" stroke-width="4"/><path d="m118 65 14 14 25-29" stroke="#4c7b5c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>break;
+case "seguro":
+    <path d="M20 17h93v92H20Z" fill="#3f805f"/><path d="M39 60h35m-10-10 10 10-10 10" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M92 25v74" stroke="#d1e4ce" stroke-width="3"/><g transform="translate(111 19) scale(.43)"><partial name="_PessoaMissao" model='@("visitante")' /></g>break;
+case "tempo":
+    <circle cx="100" cy="62" r="44" fill="#f9ebcb" stroke="#af7a45" stroke-width="7"/><path d="M100 33v31l22 12" stroke="#af7a45" stroke-width="7" stroke-linecap="round"/><path d="m130 19 13 12m-83-11-13 12" stroke="#af7a45" stroke-width="6" stroke-linecap="round"/>break;
+case "risco":
+    <path d="m100 12 57 100H43Z" fill="#f4cc70" stroke="#9b633c" stroke-width="5" stroke-linejoin="round"/><path d="M100 46v30" stroke="#704932" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="93" r="5" fill="#704932"/>break;
+}
+</svg>

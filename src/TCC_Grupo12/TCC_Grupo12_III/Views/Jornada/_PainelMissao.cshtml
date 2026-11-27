@@ -1,0 +1,31 @@
+@model JornadaJogoViewModel
+@using TCC_Grupo12_III.Services
+@{var e=Model.Estado;var passo=MissaoPreservacaoService.Passo(Model.Jogo,e);var caso=passo.Etapa==2?Model.Jogo.Resgates[e.ResgateAtual]:null;var decisaoFogo=Model.Jogo.Versao>=4&&passo.Etapa==3&&!e.Objetivos.Contains("incendio-risco");}
+<aside class="ec-viva-panel @(Model.Jogo.Versao>=4&&passo.Etapa is 2 or 3?"ec-scene-panel":"")" aria-label="Decisões e ações da missão">
+    @if(passo.Etapa==1){<span class="ec-eyebrow">Sua missão</span><h3>Separe para reciclar.</h3><p>Os resíduos estão misturados na trilha. Escolha o destino pelo material, não pela posição.</p><ul class="ec-viva-materials">@foreach(var m in MissaoPreservacaoService.Materiais){<li data-material="@m.Id"><i aria-hidden="true"></i><strong>@m.Material</strong> · @m.Cor</li>}</ul><p>Selecione um resíduo e depois o coletor, ou arraste-o até ele.</p>}
+    else if(caso is not null){
+        <span class="ec-eyebrow">Resgate @(e.ResgateAtual+1) de @Model.Jogo.Resgates.Count</span><h3>@caso.Nome</h3>
+        @if(e.SituacaoResgate=="observando"){
+            <p id="pergunta-resgate"><strong>@caso.Pergunta</strong></p><div class="ec-viva-options" role="group" aria-labelledby="pergunta-resgate">@foreach(var o in caso.Opcoes){<button type="submit" name="alvo" value="@o.Id" data-focus-key="resposta-@o.Id">@o.Texto</button>}</div>
+        }else if(e.SituacaoResgate=="capturada"){
+            <div class="ec-viva-outcome ec-choice-error"><strong>Resposta incorreta · ave capturada</strong><p>@caso.Explicacao</p><p>Você pode mudar esse final.</p><button class="ec-button" type="submit" data-focus-key="repetir-resgate">Tentar resgate novamente ↻</button></div>
+        }else if(e.SituacaoResgate=="correta"){
+            <div class="ec-viva-outcome ec-choice-correct"><strong>✓ Resposta correta!</strong><p>@caso.Explicacao</p><p><b>Agora é com você:</b> leve o rádio até o posto para chamar a equipe.</p></div>
+            <button class="ec-kit-item" type="button" data-drag-source="radio" aria-pressed="false" data-focus-key="item-radio"><partial name="_ElementoMissao" model='@("radio")' /><strong>Acionar a equipe</strong><span>Arraste o rádio até o posto →</span></button>
+        }else{
+            <div class="ec-viva-outcome ec-choice-correct"><span class="ec-rescue-medal" aria-hidden="true">✓</span><strong data-rescue-victory tabindex="-1">Você venceu este resgate!</strong><p><b>@caso.Nome em liberdade.</b> @(Model.Jogo.Versao>=4?"Você respondeu corretamente e acionou a equipe pelo rádio.":"Você respondeu corretamente, e a equipe protegeu a ave.")</p><p>Acompanhe a ave voando para longe do traficante.</p><button class="ec-button" type="submit" data-focus-key="continuar-resgate">@(e.ResgateAtual+1<Model.Jogo.Resgates.Count?"Próximo resgate →":"Última missão →")</button></div>
+        }
+        <a class="ec-viva-source" href="@caso.Fonte" target="_blank" rel="noopener">Referência da espécie ↗</a>
+    }else if(decisaoFogo){
+        <span class="ec-eyebrow">Você viu primeiro</span><h3>O que você faz?</h3>
+        @if(e.SituacaoIncendio=="consequencia"){
+            <div class="ec-viva-outcome ec-choice-error"><strong>✕ Escolha inadequada</strong><p>@MissaoPreservacaoService.ConsequenciaIncendio(e.EscolhaIncendio)</p><button class="ec-button" type="submit" data-focus-key="rever-incendio">Rever minha decisão ↻</button></div>
+        }else{
+            <p id="pergunta-incendio">Você avista fogo na vegetação. Não há brigada no local e você é um visitante sem treinamento. Qual é a atitude adequada?</p><div class="ec-viva-options ec-fire-choices" role="group" aria-labelledby="pergunta-incendio">@foreach(var o in Model.Jogo.EscolhasIncendio){<button type="submit" name="alvo" value="@o.Id" data-focus-key="incendio-@o.Id">@o.Texto</button>}</div>
+            <p class="ec-viva-hint">Cada escolha muda esta simulação.</p>
+        }
+    }else if(passo.Etapa==3){
+        <span class="ec-eyebrow">Escolha correta · execute sua ação</span><h3>@passo.Titulo</h3><button class="ec-kit-item" type="button" data-drag-source="@passo.Item" aria-pressed="false" data-focus-key="item-@passo.Item"><partial name="_ElementoMissao" model="passo.Item" /><strong>@passo.NomeItem</strong><span>Arraste ao ponto indicado →</span></button><p>O visitante se protege e avisa. A equipe capacitada realiza o combate.</p>
+    }else{<span class="ec-eyebrow">Missão vencida</span><h3>Floresta protegida!</h3><p>Você escolheu atitudes responsáveis e completou a missão.</p>}
+    @if(passo.Item!=""||passo.Etapa==1){<p class="ec-viva-access">Também é possível selecionar o objeto e depois o destino com cliques ou Tab e Enter. Escape cancela a seleção.</p>}
+</aside>

@@ -1,0 +1,166 @@
+/* Arte vetorial e interações exclusivas da Missão; os demais jogos mantêm seu visual. */
+.ec-viva-layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:22px;align-items:start}
+.ec-viva-scene{height:540px}
+.ec-viva-stage{position:relative;height:100%;overflow:hidden;isolation:isolate}
+.ec-viva-controls fieldset{min-width:0;border:0;padding:0;margin:0}
+.ec-viva-panel{background:var(--mist);border:1px solid var(--line);border-radius:13px;padding:23px;min-width:0}
+.ec-viva-panel .ec-eyebrow{font-size:.64rem;margin-bottom:12px}
+.ec-viva-panel h3{font-size:1.18rem;margin:0 0 12px}
+.ec-viva-panel p,.ec-viva-panel em{font-size:.83rem;line-height:1.7;color:var(--muted)}
+.ec-viva-panel em{display:block;margin-bottom:16px}
+.ec-viva-panel .ec-button{width:100%;font-size:.82rem;padding:12px;margin-top:10px}
+.ec-viva-materials{list-style:none;padding:0;margin:20px 0;font-size:.78rem}
+.ec-viva-materials li{display:flex;gap:6px;align-items:center;padding:6px 0}
+[data-material=papel]{--collector-color:#1766b3;--collector-ink:#fff}
+[data-material=garrafa]{--collector-color:#b63d36;--collector-ink:#fff}
+[data-material=vidro]{--collector-color:#3f8057;--collector-ink:#fff}
+[data-material=lata]{--collector-color:#e8c35e;--collector-ink:#365442}
+.ec-viva-materials i{display:block;width:13px;height:13px;border-radius:3px;background:var(--collector-color);border:1px solid var(--line-strong)}
+.ec-viva-rubbish{position:absolute;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-50%);width:86px;padding:5px;border:2px solid transparent;border-radius:12px;background:transparent;color:#214f46;cursor:grab;touch-action:none;user-select:none;z-index:4}
+.ec-viva-rubbish svg{display:block;width:78px;height:78px;pointer-events:none;filter:drop-shadow(0 3px 2px #244b3b20)}
+.ec-viva-rubbish span,.ec-viva-rubbish small{display:block;background:#fff8e6;border-radius:5px;font-size:.67rem;font-weight:600;line-height:1.4;padding:4px 7px;width:max-content;max-width:125px;text-align:center}
+.ec-viva-rubbish small{font-size:.6rem;margin-top:3px}
+.ec-viva-rubbish.ec-drag-ghost{transform:none}
+.ec-viva-papel{left:19%;top:36%}.ec-viva-garrafa{left:42%;top:50%}.ec-viva-vidro{left:65%;top:31%}.ec-viva-lata{left:81%;top:52%}
+.ec-viva-slot-0{left:19%;top:36%}.ec-viva-slot-1{left:42%;top:50%}.ec-viva-slot-2{left:65%;top:31%}.ec-viva-slot-3{left:81%;top:52%}
+.ec-viva-collectors{position:absolute;left:16px;right:16px;bottom:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;z-index:3}
+.ec-viva-collectors button{border:2px solid #f8efd6;background:#fff8e6ed;border-radius:12px;display:flex;align-items:center;flex-direction:column;padding:8px 4px;color:#214f46;min-width:0}
+.ec-viva-collectors svg{width:75px;height:75px;max-width:100%;pointer-events:none}
+.ec-viva-collectors strong{font-size:.8rem}.ec-viva-collectors span{font-size:.67rem}
+.ec-viva-options{display:grid;gap:10px;margin-top:18px}
+.ec-viva-options button{display:block;text-align:left;padding:12px 14px;min-height:48px;font-size:.82rem;line-height:1.5;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--forest)}
+.ec-viva-options button:hover{border-color:var(--green);background:var(--mist)}
+.ec-viva-hint,.ec-viva-access{font-size:.73rem!important;margin-top:20px}
+.ec-viva-source{display:block;font-size:.73rem;margin-top:18px}
+.ec-viva-outcome>strong{display:block;font-size:1rem;color:var(--forest);margin:18px 0 10px}
+.ec-viva-villain{position:absolute;left:21%;top:39%;width:95px;z-index:2;transition:transform .75s ease,opacity .6s;pointer-events:none}
+.ec-viva-villain svg{width:100%;height:155px;display:block}
+.ec-viva-villain span{display:block;position:relative;left:-16px;white-space:nowrap;background:#fff8e6e8;color:#214f46;padding:4px 9px;font-size:.68rem;border-radius:5px;text-align:center}
+.ec-viva-hiding-tree{position:absolute;left:0;top:4%;width:25%;height:81%;z-index:3;pointer-events:none}
+.ec-viva-perch{position:absolute;left:39%;top:44%;width:39%;pointer-events:none}
+.ec-viva-perch svg{width:100%;height:auto}
+.ec-viva-bird{position:absolute;left:46%;top:30%;width:150px;height:150px;z-index:4;pointer-events:none}
+.ec-rescue-bird-art{width:100%;height:100%;display:block}
+.ec-viva-cage{position:absolute;left:43%;top:24%;width:180px;height:180px;z-index:5;opacity:0;pointer-events:none}
+.ec-viva-ranger{position:absolute;left:27%;bottom:12%;width:95px;z-index:4;opacity:0;pointer-events:none}
+.ec-viva-ranger svg{width:95px;height:95px}
+.ec-viva-ranger span{display:block;width:max-content;padding:5px 8px;background:#fff8e6;color:#214f46;font-size:.65rem;border-radius:5px}
+.ec-viva-story-label{position:absolute;left:18px;right:18px;bottom:18px;padding:11px 14px;text-align:center;line-height:1.6;background:#fff8e6ed;border-radius:8px;color:#214f46;font-size:.77rem;z-index:6}
+.is-capturada .ec-viva-cage{opacity:1;animation:ec-cage-arrive .65s ease both}
+.is-capturada .ec-viva-villain{transform:translateX(90px)}
+.is-observando .ec-viva-villain span{visibility:hidden}
+.is-liberta .ec-viva-villain{opacity:.25;transform:translateX(-30px)}
+.is-liberta .ec-viva-ranger{opacity:1;animation:ec-ranger-arrive .7s ease both}
+.is-liberta .ec-viva-bird{transform:translate(75px,-105px) scale(.8);animation:ec-bird-escape 1.35s ease-in-out both}
+.is-liberta .ec-bird-wing{transform-origin:60px 80px;animation:ec-wing-beat .3s ease-in-out 4 alternate}
+@keyframes ec-cage-arrive{from{opacity:0;transform:translateY(-55px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ec-bird-escape{0%{transform:translate(0,0)}40%{transform:translate(15px,-35px) rotate(-12deg)}100%{transform:translate(75px,-105px) scale(.8)}}
+@keyframes ec-wing-beat{to{transform:rotate(-25deg)}}
+@keyframes ec-ranger-arrive{from{opacity:0;transform:translateX(-25px)}to{opacity:1;transform:translateX(0)}}
+.ec-viva-fire{position:absolute;left:65%;top:17%;width:150px;display:flex;align-items:center;flex-direction:column;padding:5px;border:2px solid transparent;border-radius:12px;background:transparent;color:#214f46;z-index:4}
+.ec-viva-fire svg{width:130px;height:130px;pointer-events:none}
+.ec-viva-fire span,.ec-viva-fire small,.ec-viva-safety span,.ec-viva-safety small{display:block;background:#fff8e6;border-radius:5px;padding:4px 7px;font-size:.7rem;text-align:center;line-height:1.4}
+.ec-viva-fire small,.ec-viva-safety small{font-size:.61rem;margin-top:4px}
+.ec-viva-safety{position:absolute;left:5%;bottom:15%;width:53%;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px;background:#e4efd1b8;border:2px dashed #678365;border-radius:12px;z-index:4}
+.ec-viva-safety button{display:flex;flex-direction:column;align-items:center;padding:5px;border:2px solid transparent;border-radius:10px;background:transparent;color:#214f46;min-width:0}
+.ec-viva-safety svg{width:86px;height:86px;pointer-events:none}
+.ec-viva-brigade{position:absolute;left:63%;top:53%;width:100px;height:100px;z-index:5;animation:ec-ranger-arrive .65s ease both;pointer-events:none}
+.ec-viva-water{position:absolute;left:69%;top:35%;width:22%;height:29%;z-index:6;pointer-events:none;animation:ec-ranger-arrive .9s ease both}
+.is-extinguished .ec-fire-flames{opacity:0;animation:ec-fire-out 1.8s ease-out both}.is-extinguished .ec-fire-smoke{opacity:.2;animation:ec-smoke-out 1.8s ease-out both}
+.is-extinguished .ec-viva-fire>span,.is-extinguished .ec-viva-fire>small{visibility:hidden}
+@keyframes ec-fire-out{0%,30%{opacity:1}100%{opacity:0;transform:scaleY(.1)}}
+@keyframes ec-smoke-out{from{opacity:.8}to{opacity:.2}}
+.ec-viva-panel .ec-kit-item svg{width:95px;height:95px}
+.ec-viva-scene .ec-drop-ready{border-color:#426d54;background:#fff8e64d}
+.ec-viva-scene .ec-drop-hover{border-color:#214f46;background:#fff8e6de;box-shadow:0 0 0 4px #fff8e6ab}
+html[data-game-motion=off] .ec-viva-scene *,html[data-game-motion=off] .ec-viva-panel *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){
+    html:not([data-game-motion=on]) .ec-viva-scene *{animation:none!important;transition:none!important}
+    html[data-game-motion=on] .is-liberta .ec-viva-bird{animation-duration:1.35s!important;animation-iteration-count:1!important}
+    html[data-game-motion=on] .is-liberta .ec-bird-wing{animation-duration:.3s!important;animation-iteration-count:4!important}
+    html[data-game-motion=on] .is-capturada .ec-viva-cage{animation-duration:.65s!important;animation-iteration-count:1!important}
+    html[data-game-motion=on] .ec-viva-ranger,html[data-game-motion=on] .ec-viva-brigade{animation-duration:.7s!important;animation-iteration-count:1!important}
+    html[data-game-motion=on] .is-extinguished .ec-fire-flames,html[data-game-motion=on] .is-extinguished .ec-fire-smoke{animation-duration:1.8s!important;animation-iteration-count:1!important}
+}
+@media(max-width:1000px){.ec-viva-layout{grid-template-columns:minmax(0,1fr) 250px;gap:16px}.ec-viva-panel{padding:18px}.ec-viva-collectors{left:10px;right:10px;gap:5px}.ec-viva-collectors svg{width:65px;height:65px}.ec-viva-collectors strong{font-size:.72rem}.ec-viva-bird{left:43%;width:130px;height:130px}.ec-viva-cage{left:40%;width:155px;height:155px}.ec-viva-fire{left:65%;width:120px}}
+@media(max-width:650px){
+    .ec-viva-layout{display:block}.ec-viva-scene{height:550px}.ec-viva-panel{margin-top:16px;padding:21px}.ec-viva-panel h3{font-size:1.2rem}.ec-viva-panel p{font-size:.85rem}
+    .ec-viva-rubbish{width:70px}.ec-viva-rubbish svg{width:60px;height:66px}.ec-viva-rubbish span{font-size:.62rem;max-width:102px}.ec-viva-rubbish small{font-size:.56rem}
+    .ec-viva-papel{left:19%;top:25%}.ec-viva-garrafa{left:43%;top:45%}.ec-viva-vidro{left:76%;top:25%}.ec-viva-lata{left:82%;top:47%}
+    .ec-viva-slot-0{left:19%;top:25%}.ec-viva-slot-1{left:43%;top:45%}.ec-viva-slot-2{left:76%;top:25%}.ec-viva-slot-3{left:82%;top:47%}
+    .ec-viva-collectors{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;left:12px;right:12px;bottom:12px}.ec-viva-collectors button{display:grid;grid-template-columns:57px 1fr;text-align:left;padding:4px 7px}.ec-viva-collectors svg{grid-row:1/3;width:57px;height:67px}.ec-viva-collectors strong{align-self:end;font-size:.78rem}.ec-viva-collectors span{align-self:start;font-size:.65rem}
+    .ec-viva-scene[data-scene-stage="2"]{height:440px}.ec-viva-villain{left:20%;top:36%;width:68px}.ec-viva-villain svg{height:117px}.ec-viva-villain span{font-size:.59rem;left:-8px}.ec-viva-hiding-tree{width:29%;height:83%;top:1%}
+    .ec-viva-bird{left:46%;top:33%;width:110px;height:110px}.ec-viva-cage{left:43%;top:28%;width:135px;height:135px}.ec-viva-perch{left:42%;top:48%;width:47%}.ec-viva-ranger{left:23%;bottom:17%;width:75px}.ec-viva-ranger svg{width:75px;height:75px}.ec-viva-ranger span{font-size:.57rem}
+    .is-capturada .ec-viva-villain{transform:translateX(35px)}.ec-viva-story-label{left:12px;right:12px;bottom:12px;font-size:.67rem;padding:9px 10px}
+    .is-liberta .ec-viva-bird{animation-name:ec-bird-escape-mobile;transform:translate(10px,-90px) scale(.85)}
+    @keyframes ec-bird-escape-mobile{from{transform:translate(0,0)}to{transform:translate(10px,-90px) scale(.85)}}
+    .ec-viva-scene[data-scene-stage="3"],.ec-viva-scene[data-scene-stage="4"]{height:480px}.ec-viva-fire{left:61%;top:18%;width:112px}.ec-viva-fire svg{width:100px;height:100px}.ec-viva-fire span{font-size:.65rem}
+    .ec-viva-safety{left:5%;width:86%;bottom:17%;padding:10px;gap:9px}.ec-viva-safety svg{height:70px;width:70px}.ec-viva-safety span{font-size:.63rem}.ec-viva-safety small{font-size:.58rem}
+    .ec-viva-brigade{left:49%;top:45%;width:75px;height:75px}.ec-viva-water{left:59%;top:31%;width:24%;height:27%}
+    .ec-viva-panel .ec-kit-item{display:grid;grid-template-columns:72px 1fr;text-align:left;gap:6px 15px;padding:12px}.ec-viva-panel .ec-kit-item svg{width:72px;height:72px;grid-row:1/3}.ec-viva-panel .ec-kit-item strong{align-self:end;margin:0}.ec-viva-panel .ec-kit-item span{align-self:start}
+}
+
+/* Perguntas e decisões fazem parte da moldura do cenário. A arte ocupa uma área reservada. */
+.ec-viva-layout.is-embedded{display:block}
+.ec-embedded-scene{height:720px;background:#dce7d7}
+.ec-scene-panel{position:absolute;top:18px;right:18px;width:39%;max-height:calc(100% - 36px);overflow-y:auto;z-index:10;padding:22px;background:var(--surface);box-shadow:0 4px 15px #214f4614}
+.ec-scene-panel h3{font-size:1.2rem}
+.ec-scene-panel p{font-size:.86rem}
+.ec-embedded-scene .ec-viva-hiding-tree{width:17%;left:0;top:1%}
+.ec-embedded-scene .ec-viva-villain{left:12%;top:39%}
+.ec-embedded-scene .ec-viva-bird{left:28%;top:28%}
+.ec-embedded-scene .ec-viva-cage{left:26%;top:23%}
+.ec-embedded-scene .ec-viva-perch{left:25%;top:40%;width:27%}
+.ec-embedded-scene .ec-viva-ranger{left:22%;bottom:21%}
+.ec-embedded-scene .ec-viva-story-label{right:44%;font-size:.8rem}
+.ec-choice-error>strong{color:var(--danger-text,#9c3c32)}
+.ec-choice-correct>strong{color:var(--forest)}
+.ec-rescue-medal{display:grid;place-items:center;width:56px;height:56px;margin:16px 0;border:2px solid var(--green);border-radius:50%;background:var(--mist);color:var(--forest);font-size:1.8rem;font-weight:700}
+.ec-viva-story-label.is-victory{background:#214f46;color:#fff;font-weight:700;border:2px solid #a2cfa8}
+.ec-rescue-post{position:absolute;left:6%;top:62%;width:112px;z-index:6;display:flex;align-items:center;flex-direction:column;border:2px solid transparent;border-radius:10px;padding:6px;background:transparent;color:#214f46}
+.ec-rescue-post svg{width:92px;height:85px;pointer-events:none}
+.ec-rescue-post span,.ec-rescue-post small{padding:4px 7px;line-height:1.4;border-radius:5px;background:#fff8e6;font-size:.68rem;text-align:center}
+.ec-rescue-post small{margin-top:3px;font-size:.6rem}
+.ec-embedded-scene.is-liberta .ec-viva-ranger{animation:ec-radio-team-arrive .8s ease both}
+.ec-embedded-scene.is-liberta .ec-viva-bird{animation-delay:.7s}
+@keyframes ec-radio-team-arrive{from{transform:translate(-140px,25px);opacity:1}to{transform:translate(0,0);opacity:1}}
+.ec-embedded-scene .ec-viva-fire{left:34%;top:12%}
+.ec-embedded-scene .ec-viva-safety{left:5%;width:47%}
+.ec-decision-visitor{position:absolute;left:18%;top:43%;width:95px;height:130px;z-index:5;transition:transform .6s}
+.ec-decision-visitor>svg{width:95px;height:105px}
+.ec-decision-visitor>span:not(.ec-wrong-equipment){display:block;padding:4px 7px;background:#fff8e6;border-radius:5px;color:#214f46;text-align:center;font-size:.68rem}
+.ec-wrong-equipment{position:absolute;left:62px;top:40px;width:50px;height:65px}
+.ec-wrong-equipment svg{width:50px;height:65px}
+.ec-burned-habitat{position:absolute;left:27%;top:35%;width:28%;height:24%;z-index:2;pointer-events:none}
+.has-consequence .ec-fire-flames{transform:scale(1.3);transform-origin:50% 100%;animation:ec-fire-spread .7s ease-out both}
+@keyframes ec-fire-spread{from{transform:scale(1)}to{transform:scale(1.3)}}
+.has-consequence .ec-fire-smoke{transform:scale(1.3);transform-origin:50% 100%}
+.has-consequence .ec-forest-scene{filter:saturate(.65)}
+.has-consequence .ec-decision-visitor{transform:translate(45px,-15px)}
+.ec-embedded-scene[data-fire-state=escolha] .ec-viva-safety,.has-consequence .ec-viva-safety{display:none}
+.ec-embedded-scene .ec-viva-story-label.ec-choice-error{background:#f4e4d6;color:#783e2d;border-left:4px solid #ac6044}
+@media(max-width:900px){
+    .ec-embedded-scene{height:auto!important;min-height:0;padding-bottom:14px}
+    .ec-embedded-scene .ec-viva-stage{height:440px}
+    .ec-scene-panel{position:relative;top:auto;right:auto;width:auto;max-height:none;overflow:visible;margin:0 14px;padding:22px;box-shadow:none}
+    .ec-embedded-scene .ec-viva-hiding-tree{width:29%;height:83%;top:1%}
+    .ec-embedded-scene .ec-viva-villain{left:20%;top:36%}
+    .ec-embedded-scene .ec-viva-bird{left:46%;top:33%}
+    .ec-embedded-scene .ec-viva-cage{left:43%;top:28%}
+    .ec-embedded-scene .ec-viva-perch{left:42%;top:48%;width:47%}
+    .ec-embedded-scene .ec-viva-story-label{right:12px;left:12px;font-size:.7rem}
+    .ec-embedded-scene .ec-viva-ranger{left:27%;bottom:23%}
+    .ec-rescue-post{left:3%;top:62%;width:88px}
+    .ec-rescue-post svg{width:72px;height:65px}
+    .ec-rescue-post span,.ec-rescue-post small{font-size:.57rem}
+    .ec-embedded-scene.is-liberta .ec-viva-ranger{animation-name:ec-radio-team-mobile}
+    @keyframes ec-radio-team-mobile{from{transform:translate(-70px,25px);opacity:1}to{transform:translate(0,0);opacity:1}}
+    .ec-embedded-scene .ec-viva-fire{left:63%;top:13%}
+    .ec-embedded-scene .ec-viva-safety{left:5%;width:86%;bottom:18%}
+    .ec-decision-visitor{left:20%;top:46%;width:80px;height:115px}
+    .ec-decision-visitor>svg{width:80px;height:90px}
+    .ec-wrong-equipment{left:55px;top:28px;width:44px;height:60px}
+    .ec-wrong-equipment svg{width:44px;height:60px}
+    .ec-burned-habitat{left:52%;top:34%;width:40%}
+    .has-consequence .ec-decision-visitor{transform:translate(28px,-15px)}
+}

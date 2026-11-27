@@ -1,0 +1,74 @@
+@model JornadaTentativa
+@using TCC_Grupo12_III.Services
+@{ ViewData["Title"] = "Resultado do desafio"; var jogo = Model.Jogo; var anterior=jogo?.Tipo=="rastros"; }
+<div class="ec-page">
+    <span class="ec-eyebrow">@JornadaService.Titulos[Model.Desafio - 1] @(Model.Desafio==2&&jogo is not null?"· "+VivenciasFaunaService.Nome(jogo.Tipo):jogo is null&&Model.Desafio!=2?"· Versão anterior":"")</span>
+    <h1>@(Model.ArquivadaNaAtualizacao || anterior&&!Model.Aprovada ? "Seu histórico foi preservado." : Model.Aprovada ? "Mais um passo pela Cantareira." : "Cada tentativa é uma descoberta.")</h1>
+    <p class="ec-lead">@Model.Pontos de @Model.Total @(jogo is null ? "respostas corretas" : "objetivos concluídos") · @Model.Aproveitamento% de aproveitamento.</p>
+    <div class="ec-notice">@(anterior?"Esta dinâmica foi substituída por Na Pele do Animal. Seu registro e as conquistas já obtidas continuam preservados.":Model.ArquivadaNaAtualizacao ? "Esta tentativa foi encerrada ao iniciar a nova versão. Suas respostas e ações continuam preservadas no histórico." : Model.Aprovada ? $"Desafio concluído! Conquista: {JornadaService.Recompensas[Model.Desafio - 1]}." : "Revise as explicações e tente novamente no seu ritmo.")</div>
+    <div class="ec-actions"><a class="ec-button" asp-action="Index">Continuar minha jornada →</a><a class="ec-button ec-button-outline" asp-action="Progresso">Ver minhas conquistas</a></div>
+    @if (Model.Aprovada) { <partial name="_RecompensaDesafio" model="Model.Desafio" /> }
+    <section class="ec-section">
+        <h2>Reveja o que você aprendeu</h2>
+        @if (jogo is not null)
+        {
+            var estado = Model.EstadoJogo;
+            <p>@estado.Interacoes interações registradas. @(anterior?"Você pode consultar as descobertas desta versão anterior.":"Você pode jogar novamente; suas conquistas permanecem salvas.")</p>
+            @if (jogo.Tipo == "cartas")
+            {
+                <p>Você explorou @estado.Estudadas.Count cartas e montou @estado.Associadas.Count associações. As consultas e novas tentativas fazem parte do aprendizado.</p>
+                <div class="ec-flash-grid">@foreach(var carta in jogo.Cartas){<article class="ec-card"><img class="ec-review-image" src="@carta.Imagem" alt="Fotografia de @carta.Nome" loading="lazy" width="360" height="230" /><h3>@carta.Nome</h3><em>@carta.NomeCientifico</em><p>Habitat: @carta.Habitat</p><p>Alimentação: @carta.Alimentacao</p><p>@carta.Importancia</p><small>@carta.Fonte</small><a asp-controller="Especies" asp-action="Detalhe" asp-route-id="@carta.Id">Rever ficha completa →</a></article>}</div>
+            }
+            else if(jogo.Tipo=="habitos")
+            {
+                <p>Seu tabuleiro reúne conexões entre os animais, seus alimentos e suas formas de viver.</p>
+                <div class="ec-grid">@foreach(var a in jogo.AnimaisHabitos){var foto=jogo.FotosHabitos.FirstOrDefault(f=>f.Id==a.Foto);<article class="ec-card">@if(foto is not null){<img class="ec-review-image" src="@foto.Imagem" alt="Fotografia de @a.Nome" loading="lazy" width="360" height="230" />}<h3>@a.Nome</h3>@foreach(var n in a.Necessidades){var key=a.Id+"-"+n.Id;if(estado.ConexoesHabitos.TryGetValue(key,out var pecaId)){var p=jogo.PecasHabitos.Single(p=>p.Id==pecaId);<p><strong>@n.Nome: @p.Nome.</strong> @n.Aprendizado</p>}}<p>@a.Preservacao</p><a class="ec-button ec-button-outline" asp-controller="Especies" asp-action="Detalhe" asp-route-id="@a.EspecieId">Rever ficha educativa</a></article>}</div>
+            }
+            else if(jogo.Tipo=="pele")
+            {
+                <p>Você explorou diferentes formas de locomoção, alimentação e convivência. Os hábitos mudam de uma espécie para outra.</p>
+                <div class="ec-grid">@foreach(var f in jogo.Vidas.Select(VivenciasFaunaService.Apresentar)){<article class="ec-card"><h3>@f.Nome</h3>@foreach(var p in f.Pontos.Where(p=>p.Objetivo!="")){<p>@p.Aprendizado</p>}<a asp-controller="Especies" asp-action="Detalhe" asp-route-id="@f.EspecieId">Rever a ficha</a></article>}</div>
+            }
+            else if(jogo.Tipo=="rastros")
+            {
+                <p>Seu caderno reúne vestígios e percursos reconstruídos. A investigação combina diferentes evidências e a observação final.</p>
+                <div class="ec-grid">@foreach(var c in jogo.Investigacoes){<article class="ec-card"><h3>@c.Titulo · @c.Nome</h3><p>@c.Descoberta</p><a href="@c.Fonte" target="_blank" rel="noopener">Consultar a fonte</a></article>}</div>
+            }
+            else if(jogo.Tipo=="fotografia")
+            {
+                <p>Seu álbum reúne @estado.Objetivos.Count observações. Você encontrou comportamentos nas copas, na mata junto ao córrego e no chão da floresta.</p>
+                <div class="ec-grid">@foreach(var a in jogo.Cenas.SelectMany(c=>c.Animais).Where(a=>estado.Objetivos.Contains("foto-"+a.Id))){<article class="ec-card"><h3>@a.Nome</h3><p>@a.Descoberta</p><small>@a.Conservacao</small><p><a asp-controller="Especies" asp-action="Detalhe" asp-route-id="@a.EspecieId">Rever a ficha</a> · <a href="@a.Fonte" target="_blank" rel="noopener">Fonte do aprendizado</a></p></article>}</div>
+            }
+            else if(jogo.Tipo=="caminhos")
+            {
+                <p>Você reconectou habitats para diferentes animais. Conservar a vegetação entre os fragmentos ajuda a manter uma floresta com passagem.</p>
+                <div class="ec-grid">@foreach(var t in jogo.Tabuleiros){<article class="ec-card"><h3>@t.Titulo · @t.Nome</h3><p>@t.Aprendizado</p><a href="@t.Fonte" target="_blank" rel="noopener">Consultar a fonte</a></article>}</div>
+            }
+            else if(jogo.Tipo=="observatorio")
+            {
+                <p>Você registrou @estado.Objetivos.Count espécies ajustando a observação e respeitando seu espaço.</p>
+                <a asp-action="Jogar" asp-route-id="@Model.Id">Rever minha expedição</a>
+                <div class="ec-grid ec-game-review">@foreach(var s in jogo.Estacoes){<article class="ec-card"><span class="ec-pill">@(estado.Objetivos.Contains("observacao-"+s.Id)?"✓ Registrada":"A observar")</span><h3>@s.Nome</h3><p>@s.Caracteristicas</p><p>@s.Comportamento</p><a asp-controller="Especies" asp-action="Detalhe" asp-route-id="@s.EspecieId">Revisar ficha da espécie</a></article>}</div>
+            }
+            else
+            {
+                <a asp-action="Jogar" asp-route-id="@Model.Id">Rever meu cenário concluído →</a>
+                <div class="ec-grid ec-game-review">
+                    @foreach (var missao in jogo.Missoes)
+                    {
+                        <article class="ec-card"><span class="ec-pill">@(JornadaJogosService.MissaoConcluida(missao.Id,estado)?"✓ Concluída":"Não concluída nesta tentativa")</span><h3>@missao.Titulo</h3><p>@missao.Aprendizado</p><a href="@missao.Fonte" target="_blank" rel="noopener">Consultar fonte oficial ↗</a></article>
+                    }
+                </div>
+            }
+            <details class="ec-game-reference"><summary>Meu diário de ações</summary><ul class="ec-checklist ec-action-checklist" aria-label="Ações registradas nesta tentativa">@foreach (var evento in estado.Diario) { <li class="ec-checklist-item"><input type="checkbox" checked disabled aria-hidden="true" /><span class="ec-checklist-copy">@evento.Mensagem</span></li> }</ul></details>
+        }
+        else
+        {
+            @for (var i = 0; i < Math.Min(Model.Questoes.Count, Model.Respostas.Count); i++)
+            {
+                var p = Model.Questoes[i];
+                <details class="ec-card mb-3"><summary>@(i + 1). @p.Enunciado · @(Model.Respostas[i] == p.Correta ? "Acerto" : "Revisar")</summary><p class="mt-3">Sua escolha: @p.Opcao(Model.Respostas[i])</p><p><strong>Resposta esperada: @p.Opcao(p.Correta)</strong></p><p>@p.Explicacao</p><small>Referência: @p.Fonte</small></details>
+            }
+        }
+    </section>
+</div>

@@ -1,0 +1,4 @@
+@model List<FotoHabitos>
+<span class="ec-habits-photos @(Model.Count>1?"is-pair":"")" aria-hidden="true">
+@foreach(var f in Model){<span class="ec-habits-photo-frame" data-photo="@f.Id"><img src="@f.Imagem" alt="" draggable="false" width="400" height="260" /></span>}
+</span>

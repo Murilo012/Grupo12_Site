@@ -1,0 +1,32 @@
+@model JornadaJogoViewModel
+@using System.Globalization
+@{var e=Model.Estado;var c=Model.Jogo.Investigacoes[e.InvestigacaoAtual];var anotados=c.Vestigios.Count(p=>e.Objetivos.Contains("pista-"+c.Id+"-"+p.Id));var venceu=e.Objetivos.Contains("rastro-"+c.Id);var rota=c.Marcas.Where(m=>m.Correta).ToList();string N(double n)=>n.ToString(CultureInfo.InvariantCulture);}
+<partial name="_EstadoJogo" model="Model" />
+<form asp-action="Agir" method="post" data-game-form><input type="hidden" name="id" value="@Model.Tentativa.Id"/><input type="hidden" name="revisao" value="@e.Revisao"/><input type="hidden" name="alvo" value=""/>
+ <fieldset disabled="@(Model.Tentativa.ConcluidaEm is not null)" class="ec-vivencia-fieldset"><legend class="visually-hidden">Investigação: @c.Titulo</legend>
+ <div class="ec-track-layout" data-track data-case="@c.Id">
+  <div class="ec-track-world" role="group" aria-label="Cenário de investigação com vestígios ilustrados">
+   <partial name="_FlorestaExpedicao" model="c.Habitat" />
+   <span class="ec-vivencia-place">@c.Titulo<small>Investigação @(e.InvestigacaoAtual+1) de @Model.Jogo.Investigacoes.Count</small></span>
+   <div class="ec-track-field" data-track-world>
+   @if(anotados<3){
+    @foreach(var p in c.Vestigios){var registrado=e.Objetivos.Contains("pista-"+c.Id+"-"+p.Id);<button type="button" class="ec-evidence @(registrado?"is-noted":"")" data-evidence="@p.Id" style="left:@N(p.X)%;top:@N(p.Y)%" aria-label="Examinar @p.Titulo" data-focus-key="evidencia-@p.Id"><partial name="_IconeVivencia" model="p.Ilustracao"/><span class="ec-evidence-label">@(registrado?"✓ ":"")@p.Titulo</span><span hidden data-evidence-description>@p.Explicacao</span></button>}
+    <div class="ec-investigation-lens" hidden aria-hidden="true"><span>+</span></div>
+   }else{
+    <svg class="ec-track-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">@for(var n=0;n<e.PassoRastro;n++){<path d="M @N(rota[n].X) @N(rota[n].Y) L @N(rota[n+1].X) @N(rota[n+1].Y)" vector-effect="non-scaling-stroke"/>}<line data-track-ink hidden vector-effect="non-scaling-stroke"/></svg>
+    @foreach(var m in c.Marcas){var atual=m.Id==rota[e.PassoRastro].Id;var passado=rota.Take(e.PassoRastro+1).Any(r=>r.Id==m.Id);<button type="button" class="ec-track-mark @(atual?"is-current":"") @(passado?"is-followed":"")" data-track-mark="@m.Id" data-current="@atual.ToString().ToLowerInvariant()" data-x="@N(m.X)" data-y="@N(m.Y)" style="left:@N(m.X)%;top:@N(m.Y)%" aria-label="Seguir marca de @(m.Ilustracao=="bota"?"calçado":m.Ilustracao=="casco"?"casco":m.Ilustracao=="folha"?"passagem nos galhos":"pata")" disabled="@(passado&&!atual||venceu)" data-focus-key="rastro-@m.Id"><partial name="_IconeVivencia" model="m.Ilustracao"/>@if(atual&&!venceu){<span>Você está aqui</span>}</button>}
+    @if(venceu){<div class="ec-track-discovery" role="img" aria-label="Animal observado: @c.Nome"><partial name="_AnimalExpedicao" model="c.Animal"/></div>}
+   }
+   </div>
+   <span class="ec-investigation-tip">@(anotados<3?"Use a lupa: passe o mouse ou toque em um vestígio.":venceu?"✓ Percurso reconstruído. Observe o animal sem se aproximar.":"Continue as mesmas marcas. Toque na próxima ou arraste do ponto atual até ela.")</span>
+  </div>
+  <aside class="ec-track-panel">
+   @if(venceu){<span class="ec-eyebrow">Caso resolvido</span><h2>@c.Nome</h2><div class="ec-vivencia-success"><strong>✓ Você reuniu as evidências!</strong></div><p>@c.Descoberta</p><button class="ec-button" type="submit" name="acao" value="proxima-investigacao" data-focus-key="proxima-investigacao">Abrir próxima investigação</button><a asp-controller="Especies" asp-action="Detalhe" asp-route-id="@c.EspecieId">Conhecer a ficha do animal</a>}
+   else if(anotados==3){<span class="ec-eyebrow">Reconstruir o percurso</span><h2>Deixe os sinais guiarem você.</h2><p>Comece no ponto destacado e acompanhe as marcas do mesmo tipo. Há sinais de outro percurso na cena.</p><div class="ec-track-sample" aria-hidden="true"><partial name="_IconeVivencia" model="rota[0].Ilustracao"/></div><p class="ec-track-step">@e.PassoRastro / @(rota.Count-1) trechos acompanhados</p>}
+   else{<span class="ec-eyebrow">Examinar e anotar</span><h2 data-evidence-title>O que a mata revela?</h2><div class="ec-evidence-preview" data-evidence-preview aria-hidden="true"><partial name="_IconeVivencia" model='@("lupa")'/></div><p data-evidence-text>Escolha um vestígio no cenário para examinar a imagem ampliada e descobrir o que ele indica.</p><button class="ec-button" type="submit" name="acao" value="anotar-vestigio" data-evidence-save disabled data-focus-key="anotar-vestigio">Anotar no caderno</button>}
+   <div class="ec-evidence-notebook"><h3>Meu caderno · @anotados / 3</h3><ul>@foreach(var p in c.Vestigios){var feito=e.Objetivos.Contains("pista-"+c.Id+"-"+p.Id);<li class="@(feito?"is-noted":"")"><span aria-hidden="true">@(feito?"✓":"○")</span>@(feito?p.Titulo:"Evidência a examinar")</li>}</ul></div>
+   <button type="submit" name="acao" value="seguir-vestigio" data-track-submit hidden></button>
+  </aside>
+ </div></fieldset>
+</form>
+<p class="ec-vivencia-note">Investigação virtual com marcas simplificadas. Na natureza, uma pegada isolada não confirma a espécie: a identificação combina evidências e análise especializada. Observe sem recolher vestígios ou sair das trilhas autorizadas. <a href="@c.Fonte" target="_blank" rel="noopener">Consultar a fonte educativa</a>.</p>

@@ -1,0 +1,10 @@
+﻿@model JornadaJogoViewModel
+@{ViewData["Title"]="Guardião da Cantareira · Na Pele do Animal";}
+<link rel="stylesheet" href="~/css/pele-animal.css" asp-append-version="true" />
+<div class="ec-page ec-game-page ec-adventure-page">
+ <a class="ec-button ec-button-outline ec-back-button" asp-action="Index">Voltar para a jornada</a>
+ <span class="ec-eyebrow">Desafio 02 · Viva como um animal da floresta</span>
+ <div class="ec-adventure-heading"><div><h1>Na Pele do Animal</h1><p class="ec-lead">Encontre alimento, explore o habitat e descubra como cada espécie vive.</p></div><button class="ec-motion-toggle" type="button" data-game-motion-toggle hidden>Animações</button></div>
+ <div id="atividade" data-game="pele" data-attempt="@Model.Tentativa.Id"><partial name="_PeleAnimal" model="Model" /></div>
+</div>
+@section Scripts {<script src="~/js/jornada-jogos.js" asp-append-version="true"></script><script src="~/js/pele-animal.js" asp-append-version="true"></script>}

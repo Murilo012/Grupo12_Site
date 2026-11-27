@@ -1,0 +1,74 @@
+@{
+    var controllerAtual = ViewContext.RouteData.Values["controller"]?.ToString();
+    var acaoAtual = ViewContext.RouteData.Values["action"]?.ToString();
+    var painelAtivo = controllerAtual == "Admin" && acaoAtual == "Index";
+    var usuariosAtivo = controllerAtual == "Admin" && acaoAtual != "Index";
+    var especiesAtivo = controllerAtual == "AdminEspecies";
+    var desafiosAtivo = controllerAtual == "AdminJornada";
+    var niveisAtivo = controllerAtual == "AdminNiveis";
+    var quizzesAtivo = controllerAtual == "AdminEspecieQuiz";
+    var moderacaoAtivo = controllerAtual == "AdminDenuncias";
+    var vozAtivo = controllerAtual == "Educacao" && acaoAtual == "Revisar";
+    var campanhasAtivo = controllerAtual == "AdminCampanhas";
+    var avistamentosAtivo = controllerAtual == "AdminAvistamentos";
+    var forumAtivo = controllerAtual == "Forum" && acaoAtual == "Moderacao";
+    var suporteAtivo = controllerAtual == "AdminFaq";
+}
+
+<nav class="ec-admin-module-nav" aria-label="Navegação administrativa">
+    <div class="ec-admin-nav-groups">
+        <section class="ec-admin-nav-group" aria-labelledby="admin-nav-principal">
+            <h2 id="admin-nav-principal">Painel e acessos</h2>
+            <div class="ec-admin-nav-links">
+                <a class="ec-admin-module-link @(painelAtivo ? "is-active" : "")" aria-current="@(painelAtivo ? "page" : null)" asp-controller="Admin" asp-action="Index">
+                    <span class="ec-admin-module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span><span>Visão geral</span>
+                </a>
+                <a class="ec-admin-module-link @(usuariosAtivo ? "is-active" : "")" aria-current="@(usuariosAtivo ? "page" : null)" asp-controller="Admin" asp-action="Contas">
+                    <span class="ec-admin-module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14a5 5 0 0 1 3 4.6V20"/></svg></span><span>Usuários</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="ec-admin-nav-group" aria-labelledby="admin-nav-conteudo">
+            <h2 id="admin-nav-conteudo">Conteúdo educativo</h2>
+            <div class="ec-admin-nav-links">
+                <a class="ec-admin-module-link @(especiesAtivo ? "is-active" : "")" aria-current="@(especiesAtivo ? "page" : null)" asp-controller="AdminEspecies" asp-action="Index">
+                    <span class="ec-admin-module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20S4.5 16 4.5 10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7.5 3.5C19.5 16 12 20 12 20Z"/><path d="M9 13c1.8 0 3.8-1.2 5.5-3.7"/></svg></span><span>Espécies</span>
+                </a>
+                <a class="ec-admin-module-link @(desafiosAtivo ? "is-active" : "")" aria-current="@(desafiosAtivo ? "page" : null)" asp-controller="AdminJornada" asp-action="Index">
+                    <span class="ec-admin-module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h6v3a2 2 0 1 0 4 0V4h6v6h-3a2 2 0 1 0 0 4h3v6h-6v-3a2 2 0 1 0-4 0v3H4v-6h3a2 2 0 1 0 0-4H4z"/></svg></span><span>Desafios</span>
+                </a>
+                <a class="ec-admin-module-link @(niveisAtivo ? "is-active" : "")" aria-current="@(niveisAtivo ? "page" : null)" asp-controller="AdminNiveis" asp-action="Index">
+                    <span class="ec-admin-module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></span><span>Níveis do jogo</span>
+                </a>
+                <a class="ec-admin-module-link @(quizzesAtivo ? "is-active" : "")" aria-current="@(quizzesAtivo ? "page" : null)" asp-controller="AdminEspecieQuiz" asp-action="Index">
+                    <span class="ec-admin-module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 6 1.5 1.5L8 5M11 6h9M4 13l1.5 1.5L8 12M11 13h9M4 20l1.5 1.5L8 19M11 20h9"/></svg></span><span>Quizzes das espécies</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="ec-admin-nav-group" aria-labelledby="admin-nav-comunidade">
+            <h2 id="admin-nav-comunidade">Comunidade e moderação</h2>
+            <div class="ec-admin-nav-links">
+                <a class="ec-admin-module-link @(moderacaoAtivo ? "is-active" : "")" aria-current="@(moderacaoAtivo ? "page" : null)" asp-controller="AdminDenuncias" asp-action="Index">
+                    <span class="ec-admin-module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.1-8 10-4.6-1.9-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span><span>Denúncias e solicitações</span>
+                </a>
+                <a class="ec-admin-module-link @(vozAtivo ? "is-active" : "")" aria-current="@(vozAtivo ? "page" : null)" asp-controller="Educacao" asp-action="Revisar">
+                    <span class="ec-admin-module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5zM15 3v4h4M8 11h8M8 15h5"/><path d="m14 18 1.5 1.5L19 16"/></svg></span><span>Voz Estudantil</span>
+                </a>
+                <a class="ec-admin-module-link @(campanhasAtivo ? "is-active" : "")" aria-current="@(campanhasAtivo ? "page" : null)" asp-controller="AdminCampanhas" asp-action="Index">
+                    <span class="ec-admin-module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11v3h4l9 5V6l-9 5H4ZM8 14l2 6h3l-2.5-5M20 9v6"/></svg></span><span>Campanhas</span>
+                </a>
+                <a class="ec-admin-module-link @(avistamentosAtivo ? "is-active" : "")" aria-current="@(avistamentosAtivo ? "page" : null)" asp-controller="AdminAvistamentos" asp-action="Index">
+                    <span class="ec-admin-module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>Avistamentos</span>
+                </a>
+                <a class="ec-admin-module-link @(forumAtivo ? "is-active" : "")" aria-current="@(forumAtivo ? "page" : null)" asp-controller="Forum" asp-action="Moderacao">
+                    <span class="ec-admin-module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4V5Z"/><path d="M8 9h8M8 13h5"/></svg></span><span>Fórum</span>
+                </a>
+                <a class="ec-admin-module-link @(suporteAtivo ? "is-active" : "")" aria-current="@(suporteAtivo ? "page" : null)" asp-controller="AdminFaq" asp-action="Index">
+                    <span class="ec-admin-module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 12h3v6H6a2 2 0 0 1-2-2v-4ZM20 12h-3v6h1a2 2 0 0 0 2-2v-4ZM17 19c-1 1-2.5 1.5-5 1.5"/></svg></span><span>Suporte</span>
+                </a>
+            </div>
+        </section>
+    </div>
+</nav>

@@ -1,0 +1,41 @@
+@model JornadaJogoViewModel
+@{var e=Model.Estado;var s=Model.Jogo.Estacoes[e.EstacaoAtual];var pronta=e.PeriodoObservacao==s.Periodo&&e.AlturaObservacao==s.Altura&&e.DistanciaObservacao<2;}
+<partial name="_EstadoJogo" model="Model" />
+<form asp-action="Agir" method="post" data-game-form class="ec-observe-form">
+ <input type="hidden" name="id" value="@Model.Tentativa.Id" /><input type="hidden" name="revisao" value="@e.Revisao" />
+ <input type="hidden" name="acao" value="@(e.ObservacaoConfirmada?"proxima-observacao":"observar")" />
+ <fieldset disabled="@(Model.Tentativa.ConcluidaEm is not null)"><legend class="visually-hidden">Observação de @s.Nome</legend>
+  <div class="ec-observe-layout" data-observe data-target-period="@s.Periodo" data-target-height="@s.Altura" data-confirmed="@e.ObservacaoConfirmada.ToString().ToLowerInvariant()" data-period="@e.PeriodoObservacao" data-height="@e.AlturaObservacao" data-distance="@e.DistanciaObservacao" data-ready="@pronta.ToString().ToLowerInvariant()">
+   <div class="ec-observe-view" role="group" aria-label="Visor de observação da floresta">
+    <img class="ec-observe-forest" src="~/img/jogos/cantareira-harmonia.svg" alt="Ilustração de floresta com solo e copas das árvores" draggable="false" />
+    <span class="ec-observe-location">Estação @(e.EstacaoAtual+1) de @Model.Jogo.Estacoes.Count<small>Serra da Cantareira · Simulação</small></span>
+    <span class="ec-observe-sky" aria-hidden="true">@(e.PeriodoObservacao==0?"☀":"☾")</span>
+    <div class="ec-observe-lens" aria-hidden="true"><i></i><i></i><i></i><i></i><span>+</span></div>
+    <div class="ec-observe-fauna @(s.Altura==2?"in-canopy":"on-ground")" role="img" aria-label="@s.Nome @(e.ObservacaoConfirmada?"registrado sem perturbação":"na área de observação")">
+     @if(s.Altura==2){<svg class="ec-observe-branch" viewBox="0 0 300 120" aria-hidden="true"><path d="M12 92q135 20 278-65M170 78l40-40m-91 51L96 59" fill="none" stroke="#7f8052" stroke-width="12" stroke-linecap="round"/><path d="M211 36q17-25 34-12-11 21-34 12M96 57Q67 63 67 40q25-6 29 17" fill="#8caa77"/></svg>}
+     <partial name="_AnimalObservatorio" model="s.Ilustracao" />
+     @if(s.EmGrupo){<span class="ec-observe-companion companion-one"><partial name="_AnimalObservatorio" model="s.Ilustracao" /></span><span class="ec-observe-companion companion-two"><partial name="_AnimalObservatorio" model="s.Ilustracao" /></span>}
+    </div>
+    <span class="ec-observe-scene-status" data-observe-status aria-live="polite">@(e.ObservacaoConfirmada?"✓ Registro feito sem perturbar o animal.":"Ajuste os controles e observe a cena.")</span>
+    <span class="ec-observe-view-label" data-view-label>Visor · @(e.AlturaObservacao==2?"Copa":e.AlturaObservacao==0?"Solo":"Tronco")</span>
+   </div>
+   <aside class="ec-observe-controls" aria-label="Controles de observação">
+    <span class="ec-eyebrow">@(e.ObservacaoConfirmada?"Descoberta registrada":"Seu próximo registro")</span><h2>@s.Nome</h2>
+    @if(e.ObservacaoConfirmada){
+     <div class="ec-observe-success"><span aria-hidden="true">✓</span><h3>Você observou sem interferir!</h3></div>
+     <h3>O que você descobriu</h3><p>@s.Caracteristicas</p><p>@s.Comportamento</p>
+     @if(Model.Tentativa.ConcluidaEm is null){<button class="ec-button" type="submit" data-focus-key="proxima-estacao">Próxima estação</button>}
+    }else{
+     <details class="ec-observe-clue" open><summary>Pistas da ficha</summary><p>@s.Habitat</p><p>@s.Comportamento</p><p>Na simulação, esta estação é observada @(s.Periodo==1?"à noite":"durante o dia").</p></details>
+     <div class="ec-observe-setting"><label for="obs-periodo">Luz da observação <output data-value-for="periodo">@(e.PeriodoObservacao==0?"Dia":"Noite")</output></label><input id="obs-periodo" type="range" name="periodo" min="0" max="1" value="@e.PeriodoObservacao" aria-valuetext="@(e.PeriodoObservacao==0?"Dia":"Noite")" data-focus-key="luz" /><span aria-hidden="true">Dia <span>Noite</span></span></div>
+     <div class="ec-observe-setting"><label for="obs-altura">Altura da lente <output data-value-for="altura">@(e.AlturaObservacao==2?"Copa":e.AlturaObservacao==0?"Solo":"Tronco")</output></label><input id="obs-altura" type="range" name="altura" min="0" max="2" value="@e.AlturaObservacao" aria-valuetext="@(e.AlturaObservacao==2?"Copa":e.AlturaObservacao==0?"Solo":"Tronco")" data-focus-key="altura" /><span aria-hidden="true">Solo <span>Tronco</span><span>Copa</span></span></div>
+     <div class="ec-observe-setting"><label for="obs-distancia">Aproximação <output data-value-for="distancia">@(e.DistanciaObservacao==2?"Muito perto":e.DistanciaObservacao==0?"Distante":"Discreta")</output></label><input id="obs-distancia" type="range" name="distancia" min="0" max="2" value="@e.DistanciaObservacao" aria-valuetext="@(e.DistanciaObservacao==2?"Muito perto":e.DistanciaObservacao==0?"Distante":"Discreta")" data-focus-key="distancia" /><span aria-hidden="true">Distante <span>Discreta</span><span>Muito perto</span></span></div>
+     <button class="ec-button ec-observe-shutter" type="submit" data-focus-key="registrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5l2-3h4l2 3h5v13H3Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Registrar observação</button>
+    }
+    <a class="ec-observe-species-link" asp-controller="Especies" asp-action="Detalhe" asp-route-id="@s.EspecieId" target="_blank" rel="noopener">Consultar ficha da espécie</a>
+   </aside>
+  </div>
+ </fieldset>
+</form>
+@if(Model.Tentativa.Aprovada){<div class="ec-notice"><strong>Expedição concluída! Seu chapéu e sua bússola estão conquistados.</strong><p>Você pode seguir para a Missão de Preservação.</p><a class="ec-button" asp-action="Resultado" asp-route-id="@Model.Tentativa.Id">Ver minha conquista</a></div>}
+<p class="ec-observe-caption">Observe à distância, sem alimentar ou tocar nos animais. Luz e posição são simplificações educativas; os hábitos naturais variam. As informações desta expedição vêm das fichas da EcoCanta.</p>

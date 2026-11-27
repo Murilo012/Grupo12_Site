@@ -1,0 +1,38 @@
+﻿.ec-home-games .ec-home-game{padding:0;overflow:hidden;display:flex;flex-direction:column;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.ec-home-game-body{padding:24px;display:flex;flex:1;flex-direction:column}
+.ec-home-game-kind{font-size:.875rem;font-weight:600;line-height:1.5;color:var(--muted);margin-bottom:12px}
+.ec-home-game-body h3{font-size:1.25rem;line-height:1.4;margin:0 0 12px}
+.ec-home-game-body p{font-size:1rem;line-height:1.65;margin:0 0 24px}
+.ec-home-game-body>form,.ec-home-game-body>.ec-button{margin-top:auto}
+.ec-home-game-body .ec-button{width:100%;min-height:48px;text-align:center;text-decoration:none;justify-content:center;font-size:.94rem}
+.ec-game-preview{position:relative;height:235px;margin:16px 16px 0;border-radius:13px;overflow:hidden;background:#e8f2ec;color:#214f46;display:grid;place-items:center}
+.ec-preview-guardian{background:#e3f0ec}.ec-preview-mission{background:#ecf1e6}
+.ec-game-preview svg{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.ec-preview-icon{width:260px;height:210px;max-width:100%}
+.ec-preview-deck{position:relative;width:124px;height:155px;perspective:850px;transform:rotate(-8deg)}
+.ec-preview-deck::before{content:"";position:absolute;inset:0;border:2px solid #4b7864;border-radius:12px;background:#a9c8b4;transform:translate(13px,3px) rotate(12deg)}
+.ec-preview-card-inner{position:relative;width:100%;height:100%;display:block;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.7,.2,1)}
+.ec-preview-card-face{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid #4b7864;border-radius:12px;background:#fff;color:#214f46}
+.ec-preview-card-face svg{width:100%;height:100%;stroke-width:3}
+.ec-preview-card-back{transform:rotateY(180deg);background:#f6faf4}
+.ec-home-game:hover .ec-preview-card-inner,.ec-home-game:focus-within .ec-preview-card-inner{transform:rotateY(180deg)}
+.ec-preview-orbit{position:absolute;width:280px;height:220px;pointer-events:none;stroke:#6f977b!important;stroke-width:2.5!important}
+html[data-game-motion=off] .ec-preview-card-inner,html[data-preview-reduced=true] .ec-preview-card-inner{transition:none;transform:none!important}
+@media(prefers-reduced-motion:reduce){.ec-preview-card-inner{transition:none;transform:none!important}}
+@media(min-width:701px) and (max-width:1000px){.ec-home-game-body{padding:20px}.ec-game-preview{height:210px;margin:12px 12px 0}}
+@media(max-width:700px){.ec-home-games .ec-grid{grid-template-columns:1fr}.ec-game-preview{height:220px}.ec-home-game-body{padding:24px}}
+
+.ec-section-head>.ec-home-progress-link{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:13px;min-width:240px;max-width:300px;padding:14px 16px;border:1px solid var(--notice-border);border-radius:16px;background:linear-gradient(135deg,var(--mist),var(--surface));color:var(--forest);text-decoration:none;box-shadow:0 7px 20px rgba(18,79,58,.09);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.ec-section-head>.ec-home-progress-link:hover{transform:translateY(-2px);border-color:var(--green);box-shadow:0 10px 24px rgba(18,79,58,.14);color:var(--forest)}
+.ec-home-progress-icon{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--green);color:var(--button-text);font:700 1.15rem Sora,Arial,sans-serif}
+.ec-home-progress-icon svg{width:27px;height:27px;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ec-home-progress-copy{display:flex;min-width:0;flex-direction:column;gap:3px}
+.ec-home-progress-copy>strong{font:700 1.15rem/1.2 Sora,Arial,sans-serif;color:var(--forest)}
+.ec-home-progress-copy>strong>span{font-size:.8rem;color:var(--muted);font-weight:600}
+.ec-home-progress-copy>span:not(.ec-home-progress-bar){font-size:.75rem;line-height:1.35;color:var(--muted)}
+.ec-home-progress-bar{display:block;height:6px;margin:4px 0 2px;border-radius:99px;background:var(--line);overflow:hidden}
+.ec-home-progress-bar>span{display:block;height:100%;border-radius:inherit;background:var(--green);transition:width .25s ease}
+.ec-home-progress-copy>span.ec-home-progress-action{color:var(--forest);font-weight:650}
+.ec-home-progress-link:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+@media(max-width:650px){.ec-section-head>.ec-home-progress-link{display:grid;width:min(100%,360px);max-width:none;margin-top:18px}}
+@media(prefers-reduced-motion:reduce){.ec-section-head>.ec-home-progress-link,.ec-home-progress-bar>span{transition:none}}

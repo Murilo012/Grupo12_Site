@@ -1,0 +1,37 @@
+@model string
+<svg class="ec-person-art" width="140" height="210" viewBox="0 0 140 210" fill="none" aria-hidden="true" focusable="false">
+@if(Model=="traficante"){
+    <path d="m47 131-8 49 22 7 13-47m12-6 19 43-15 13-30-39" stroke="#293a39" stroke-width="19" stroke-linecap="round"/>
+    <path d="m34 181 28-1 1 15-34 1Zm49 1 22-12 9 12-24 17Z" fill="#182b2b"/>
+    <path d="M44 66q22-22 48-1l13 69q-30 21-68-1Z" fill="#414e4a" stroke="#263b36" stroke-width="3"/>
+    <path d="M43 87h54M42 104h59M40 121h62" stroke="#78817b" stroke-width="8"/><path d="m75 73-13 62" stroke="#3e4b46" stroke-width="3"/>
+    <path d="M48 79 28 107m66-29 15 33-16 17" stroke="#414e4a" stroke-width="18" stroke-linecap="round"/>
+    <path d="m21 107 10 9m61 7 7 8" stroke="#263b36" stroke-width="12" stroke-linecap="round"/>
+    <path d="M41 61q-11-45 23-50 35-5 40 40l-14 19Z" fill="#2e403c"/>
+    <path d="M59 33q25-10 32 8l-4 16-28 2Z" fill="#c18d69"/>
+    <path d="m62 41 8-3m8 1 8 3" stroke="#26332e" stroke-width="4" stroke-linecap="round"/>
+    <path d="M53 49q19 3 41-1l-4 21-31 3Z" fill="#202f2f"/>
+    <path d="m68 58 16-1" stroke="#63716a" stroke-width="2"/>
+    <path d="m97 129 29-65" stroke="#8a7752" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="117" cy="48" rx="17" ry="29" transform="rotate(21 117 48)" fill="#e9eddf33" stroke="#6c7866" stroke-width="4"/>
+    <path d="m111 24 8 48m-17-33 27 8m-28 5 23 9m-18-39 20 40" stroke="#879582" stroke-width="1.7"/>
+
+}else{
+    var agente=Model=="agente";var brigada=Model=="brigadista";var cor=brigada?"#d58a3b":agente?"#31745b":"#4a9294";
+    <ellipse cx="70" cy="201" rx="40" ry="6" fill="#243e33" opacity=".18"/>
+    <path d="M47 132v53m42-53-3 53" stroke="#344c45" stroke-width="23" stroke-linecap="round"/>
+    <path d="M34 184h26v15H28q-2-11 6-15m41 0h23l10 12H76Z" fill="#203d35"/>
+    <path d="M43 73q28-18 57 0l4 68q-39 17-67-1Z" fill="@cor" stroke="#315449" stroke-width="3"/>
+    <path d="m42 81-21 49m75-47 23 45" stroke="@cor" stroke-width="18" stroke-linecap="round"/>
+    <path d="m21 132-4 13m103-12 3 11" stroke="#c18d6b" stroke-width="10" stroke-linecap="round"/>
+    <path d="m69 72 2 69M39 126h62" stroke="#274e42" stroke-width="3"/>
+    <path d="M57 48h28v25H57Z" fill="#b17d59"/><path d="M47 28q24-27 47 0v22q-8 28-25 24-22-7-22-46" fill="#c99672"/>
+    <path d="M51 31q20-19 40 1" stroke="#564b3a" stroke-width="8" stroke-linecap="round"/>
+    <path d="m57 47 2 0m23 0h2" stroke="#344d40" stroke-width="4" stroke-linecap="round"/><path d="M64 61q8 5 15-1" stroke="#916347" stroke-width="3" stroke-linecap="round"/>
+    @if(brigada){<path d="M40 29q0-29 32-28 32 1 30 31H34Z" fill="#eec45d" stroke="#8d6e37" stroke-width="3"/><path d="M50 37h43v19H50Z" fill="#c5ded2" fill-opacity=".55" stroke="#7b947c" stroke-width="2"/><path d="M39 103h64M44 166h13m21 0h14" stroke="#ead467" stroke-width="8"/><path d="M74 91h20v16H74Z" fill="#ead467"/>}
+    else{<path d="M34 32q12-9 23-9l7-17h22l8 18 15 6-2 7H35Z" fill="@(agente?"#305b45":"#c5ad73")" stroke="#4d6147" stroke-width="3"/>
+        @if(agente){<path d="m82 86 12 4-2 16-10 6-9-7V90Z" fill="#e0cf83"/><path d="m78 97 4 4 7-8" stroke="#3f7756" stroke-width="2.5"/>}
+        else{<path d="m46 76 8 60m37-59-7 59" stroke="#31535a" stroke-width="6"/><path d="m42 88 10 9-4 27H33Z" fill="#c59a5d"/>}
+    }
+}
+</svg>

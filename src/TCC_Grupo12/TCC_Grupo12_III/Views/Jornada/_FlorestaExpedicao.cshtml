@@ -1,0 +1,25 @@
+@model string
+@{var noite=Model=="ciliar";}
+<svg class="ec-habitat-art" viewBox="0 0 1000 650" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <g id="tronco-@Model"><path d="M-20 500q10-169-3-321L-54 91l24-12 36 94L35 40l22 9-27 151q-6 160 18 300Z" fill="@(noite?"#4c5b50":"#8b8763")"/><path d="M11 462 3 239l-27-91m31 132 22-78" stroke="@(noite?"#637362":"#a5a07a")" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+  <g id="copa-@Model"><path d="M-135 18c-72-28-54-99 5-107-2-60 72-91 122-55 57-43 133-8 132 40 83-4 111 86 52 119 32 63-37 109-93 87-66 44-135 6-132-36-43 14-83-6-86-48Z" fill="@(noite?"#2e564a":"#436c55")"/><path d="M-127-36q-9-37 42-43 17-53 65-25 48-37 84-4 61-9 66 44-16 48-75 31-34 44-83 14-61 33-99-17Z" fill="@(noite?"#3e6552":"#63825d")"/><path d="M-102-49q18-27 47-17m49-30q30-16 49 0m39 31q25-4 35 19" stroke="@(noite?"#56795f":"#8ba576")" stroke-width="10" fill="none" stroke-linecap="round"/></g>
+  <g id="touceira-@Model"><path d="M-58 7Q-99-50-54-72-24-93-5-58 40-100 70-58 108-34 67 4Z" fill="@(noite?"#395b49":"#5c7d57")"/><path d="M-26-9Q-65-49-28-54 2-68 12-37 46-68 61-32 74-3 36 5Z" fill="@(noite?"#4b7157":"#7c9b6d")"/></g>
+ </defs>
+ <path fill="@(noite?"#425c5b":"#dce9dd")" d="M0 0h1000v650H0Z"/>
+ <circle cx="780" cy="100" r="48" fill="@(noite?"#d4d9b7":"#f1edc7")"/>
+ <path d="M0 307Q160 156 321 266T618 237T1000 224v426H0Z" fill="@(noite?"#4b655b":"#b3c8af")"/>
+ <path d="M0 399q172-134 343-39t306-19 351 9v300H0Z" fill="@(noite?"#526c58":"#94b28d")"/>
+ <g opacity=".45"><use href="#tronco-@Model" transform="translate(210 40) scale(.65 1)"/><use href="#tronco-@Model" transform="translate(505 -30) scale(.5 1.2)"/><use href="#tronco-@Model" transform="translate(810 10) scale(.65 1.1)"/></g>
+ <path d="M0 515q175-111 341-30t331-14 328 11v168H0Z" fill="@(noite?"#465e4c":"#819d74")"/>
+ @if(Model=="ciliar"){<path d="M1000 357Q651 340 670 455T354 650H195Q671 523 571 435t429-94Z" fill="#6c9290"/><path d="m723 406 56-3m-140 88 55-14M412 602l74-23" stroke="#a8c7bc" stroke-width="7" stroke-linecap="round"/>}
+ @if(Model=="copas"){
+  <path d="M0 345Q252 330 483 235m29 11q238 69 488-69M198 485q224 16 465-55" fill="none" stroke="#8b8763" stroke-width="29" stroke-linecap="round"/>
+  <path d="m237 318-64-61m549-37 35-59m-328 305 29-63" fill="none" stroke="#8b8763" stroke-width="17" stroke-linecap="round"/>
+ }
+ <use href="#tronco-@Model" transform="translate(73 0) scale(1.8 1.3)"/><use href="#tronco-@Model" transform="translate(941 -5) scale(1.6 1.3)"/>
+ <use href="#copa-@Model" transform="translate(45 60) scale(1.3)"/><use href="#copa-@Model" transform="translate(372 -25) scale(1.05)"/><use href="#copa-@Model" transform="translate(682 -45) scale(1.1)"/><use href="#copa-@Model" transform="translate(1000 80) scale(1.4)"/>
+ <use href="#touceira-@Model" transform="translate(72 613) scale(1.8)"/><use href="#touceira-@Model" transform="translate(930 594) scale(2)"/>
+ <use href="#touceira-@Model" transform="translate(370 625) scale(.8)"/><use href="#touceira-@Model" transform="translate(648 615) scale(.7)"/>
+ <g fill="@(noite?"#60816b":"#b1bf8c")"><path d="m134 558-9-39q31 4 9 39m30-22 16-30q17 24-16 30m608 61 8-41q27 16-8 41m-8-8-31-12q20-21 31 12"/><ellipse cx="464" cy="595" rx="29" ry="6"/><ellipse cx="620" cy="550" rx="22" ry="5"/></g>
+</svg>
