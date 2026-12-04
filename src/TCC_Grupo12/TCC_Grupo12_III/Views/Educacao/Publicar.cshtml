@@ -1,3 +1,16 @@
 @model TCC_Grupo12_III.Models.VozForm
-@{ViewData["Title"]="Compartilhar aprendizado";}
-<div class="ec-page" style="max-width:850px"><h1>Sua voz também ensina.</h1><p>Compartilhe uma reflexão sobre a fauna da Cantareira, suas ameaças ou formas de preservação. Cite as fontes consultadas. A equipe revisará o texto antes da publicação.</p><form method="post" class="ec-card"><div asp-validation-summary="All" role="alert"></div><div class="ec-field"><label asp-for="Titulo">Título</label><input asp-for="Titulo" required maxlength="200" /></div><div class="ec-field"><label asp-for="Resumo">Apresentação breve</label><textarea asp-for="Resumo" required maxlength="1000" rows="3"></textarea></div><div class="ec-field"><label asp-for="Conteudo">O que você aprendeu?</label><textarea asp-for="Conteudo" required maxlength="20000" rows="12"></textarea></div><div class="ec-field"><label asp-for="Referencias">Fontes consultadas (uma por linha)</label><textarea asp-for="Referencias" required maxlength="2000" rows="4"></textarea></div><button class="ec-button" type="submit">Enviar para revisão →</button></form></div>
+@{
+    ViewData["Title"] = "Publicar conteúdo educativo";
+    ViewData["SubmitLabel"] = "Publicar conteúdo →";
+}
+<div class="ec-page">
+    <h1>Publicar conteúdo educativo</h1>
+    <partial name="_AdminTabs" />
+    <p class="ec-lead">Crie um novo artigo, estudo ou guia didático sobre a fauna da Serra da Cantareira para publicação direta na área pública.</p>
+    <form method="post" asp-action="Publicar" class="ec-card mt-4" style="max-width:850px">
+        <partial name="_Form" model="Model" />
+    </form>
+</div>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

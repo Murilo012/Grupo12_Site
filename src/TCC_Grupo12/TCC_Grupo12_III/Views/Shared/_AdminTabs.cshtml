@@ -8,7 +8,7 @@
     var niveisAtivo = controllerAtual == "AdminNiveis";
     var quizzesAtivo = controllerAtual == "AdminEspecieQuiz";
     var moderacaoAtivo = controllerAtual == "AdminDenuncias";
-    var vozAtivo = controllerAtual == "Educacao" && acaoAtual == "Revisar";
+    var vozAtivo = controllerAtual == "Educacao" && (acaoAtual == "Revisar" || acaoAtual == "Publicar" || acaoAtual == "Editar");
     var campanhasAtivo = controllerAtual == "AdminCampanhas";
     var avistamentosAtivo = controllerAtual == "AdminAvistamentos";
     var forumAtivo = controllerAtual == "Forum" && acaoAtual == "Moderacao";
@@ -54,7 +54,7 @@
                     <span class="ec-admin-module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.1-8 10-4.6-1.9-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span><span>Denúncias e solicitações</span>
                 </a>
                 <a class="ec-admin-module-link @(vozAtivo ? "is-active" : "")" aria-current="@(vozAtivo ? "page" : null)" asp-controller="Educacao" asp-action="Revisar">
-                    <span class="ec-admin-module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5zM15 3v4h4M8 11h8M8 15h5"/><path d="m14 18 1.5 1.5L19 16"/></svg></span><span>Voz Estudantil</span>
+                    <span class="ec-admin-module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5zM15 3v4h4M8 11h8M8 15h5"/><path d="m14 18 1.5 1.5L19 16"/></svg></span><span>Conteúdos educativos</span>
                 </a>
                 <a class="ec-admin-module-link @(campanhasAtivo ? "is-active" : "")" aria-current="@(campanhasAtivo ? "page" : null)" asp-controller="AdminCampanhas" asp-action="Index">
                     <span class="ec-admin-module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11v3h4l9 5V6l-9 5H4ZM8 14l2 6h3l-2.5-5M20 9v6"/></svg></span><span>Campanhas</span>

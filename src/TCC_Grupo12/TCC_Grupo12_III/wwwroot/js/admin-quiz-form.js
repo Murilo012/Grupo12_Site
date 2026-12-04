@@ -12,6 +12,12 @@
             bloco.querySelectorAll('[name]').forEach(function (campo) {
                 campo.name = campo.name.replace(/Perguntas\[[^\]]*\]/, `Perguntas[${indice}]`);
             });
+            bloco.querySelectorAll('[id]').forEach(function (campo) {
+                campo.id = campo.id.replace(/Perguntas_(?:\d+|modelo)_/, `Perguntas_${indice}_`);
+            });
+            bloco.querySelectorAll('label[for]').forEach(function (rotulo) {
+                rotulo.setAttribute('for', rotulo.getAttribute('for').replace(/Perguntas_(?:\d+|modelo)_/, `Perguntas_${indice}_`));
+            });
 
             const titulo = bloco.querySelector('[data-pergunta-titulo]');
             if (titulo) {

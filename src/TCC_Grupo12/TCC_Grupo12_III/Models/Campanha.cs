@@ -89,5 +89,23 @@ namespace TCC_Grupo12_III.Models
 
         [StringLength(500)]
         public string? MotivoReprovacao { get; set; }
+
+        private static readonly Dictionary<string, string> CapasPadrao = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["Limpeza de Trilhas"] = "/img/campanhas/limpeza-trilhas.jpg",
+            ["Monitoramento de Fauna"] = "/img/campanhas/monitoramento.jpg",
+            ["Reflorestamento da Cantareira 2026"] = "/img/campanhas/reflorestamento.jpg",
+            ["Educação nas Escolas"] = "/img/campanhas/educacao-escolas.jpg",
+            ["Censo Comunitário de Aves e Ninhos da Cantareira"] = "/img/especies/papagaio-de-peito-roxo.jpg",
+            ["Mutirão de Restauração de Nascentes do Córrego Água Fria"] = "/img/campanhas/reflorestamento.jpg"
+        };
+
+        /// <summary>
+        /// Retorna a URL da imagem de capa da campanha ou o caminho padrão correspondente ao título.
+        /// </summary>
+        public string? ObterImagemCapa() =>
+            !string.IsNullOrWhiteSpace(ImagemUrl)
+                ? ImagemUrl
+                : CapasPadrao.GetValueOrDefault(Titulo);
     }
 }

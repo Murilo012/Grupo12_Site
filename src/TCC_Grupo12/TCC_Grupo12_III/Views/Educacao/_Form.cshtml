@@ -1,0 +1,62 @@
+@model TCC_Grupo12_III.Models.VozForm
+@{
+    var submitLabel = ViewData["SubmitLabel"] as string ?? "Salvar conteúdo";
+    var categorias = new[] { "Educação ambiental", "Mamíferos", "Aves", "Flora & Ecossistema", "Conservação" }.ToList();
+    if (!string.IsNullOrWhiteSpace(Model.Categoria) && !categorias.Contains(Model.Categoria))
+    {
+        categorias.Insert(0, Model.Categoria);
+    }
+}
+<div asp-validation-summary="All" role="alert"></div>
+@if (Model.Id > 0)
+{
+    <input asp-for="Id" type="hidden" />
+}
+<div class="ec-field">
+    <label asp-for="Titulo">Título</label>
+    <input asp-for="Titulo" required maxlength="200" />
+    <span asp-validation-for="Titulo"></span>
+</div>
+<div class="ec-grid ec-grid-two">
+    <div class="ec-field">
+        <label asp-for="Categoria">Categoria</label>
+        <select asp-for="Categoria">
+            @foreach (var cat in categorias)
+            {
+                <option value="@cat">@cat</option>
+            }
+        </select>
+        <span asp-validation-for="Categoria"></span>
+    </div>
+    <div class="ec-field">
+        <label asp-for="Autor">Autoria / Equipe responsável</label>
+        <input asp-for="Autor" maxlength="120" placeholder="Ex.: Equipe EcoCanta" />
+        <span asp-validation-for="Autor"></span>
+    </div>
+</div>
+<div class="ec-field">
+    <label asp-for="Resumo">Apresentação breve</label>
+    <textarea asp-for="Resumo" required maxlength="1000" rows="3"></textarea>
+    <span asp-validation-for="Resumo"></span>
+</div>
+<div class="ec-field">
+    <label asp-for="Conteudo">Conteúdo educativo completo</label>
+    <textarea asp-for="Conteudo" required maxlength="20000" rows="12"></textarea>
+    <span asp-validation-for="Conteudo"></span>
+</div>
+<div class="ec-field">
+    <label asp-for="Referencias">Fontes consultadas (uma por linha)</label>
+    <textarea asp-for="Referencias" required maxlength="2000" rows="4"></textarea>
+    <span asp-validation-for="Referencias"></span>
+</div>
+<div class="ec-field">
+    <label class="d-inline-flex align-items-center gap-2" style="width:auto;cursor:pointer;">
+        <input asp-for="PublicarAgora" type="checkbox" style="width:auto;" />
+        <span>Publicar imediatamente na seção Conteúdos Educativos</span>
+    </label>
+    <small>Se desmarcado, o artigo fica salvo como oculto no painel administrativo.</small>
+</div>
+<div class="ec-actions">
+    <button class="ec-button" type="submit">@submitLabel</button>
+    <a class="ec-button ec-button-outline" asp-action="Revisar">Cancelar</a>
+</div>

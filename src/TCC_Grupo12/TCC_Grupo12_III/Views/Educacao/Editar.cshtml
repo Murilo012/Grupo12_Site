@@ -1,0 +1,16 @@
+@model TCC_Grupo12_III.Models.VozForm
+@{
+    ViewData["Title"] = "Editar conteúdo educativo";
+    ViewData["SubmitLabel"] = "Salvar alterações";
+}
+<div class="ec-page">
+    <h1>Editar conteúdo educativo</h1>
+    <partial name="_AdminTabs" />
+    <p class="ec-lead">Atualize o texto, a categoria, as fontes ou a visibilidade pública de <strong>@Model.Titulo</strong>.</p>
+    <form method="post" asp-action="Editar" asp-route-id="@Model.Id" class="ec-card mt-4" style="max-width:850px">
+        <partial name="_Form" model="Model" />
+    </form>
+</div>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

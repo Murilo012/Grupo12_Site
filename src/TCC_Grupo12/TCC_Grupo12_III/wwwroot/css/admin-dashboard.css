@@ -108,14 +108,49 @@
 @media(max-width:390px){.ec-admin-kpis{grid-template-columns:1fr}.ec-admin-kpi{min-height:120px}.ec-admin-queue-item{gap:7px}.ec-admin-queue-copy small{white-space:normal}.ec-admin-queue-copy strong{white-space:normal}}
 @media(prefers-reduced-motion:reduce){.ec-admin-nav a,.ec-admin-queue-item,.ec-admin-bar>span{transition:none}}
 
-/* Leitura administrativa no mesmo padrão do restante da plataforma. */
-.ec-admin-dashboard{font-size:1rem}
-.ec-admin-brand small,.ec-admin-user strong,.ec-admin-user small,.ec-admin-nav a,.ec-admin-back{font-size:.9375rem}
-.ec-admin-nav-label{font-size:.75rem}
-.ec-admin-breadcrumb,.ec-admin-access,.ec-admin-eyebrow,.ec-admin-welcome-link{font-size:.875rem}
-.ec-admin-welcome p,.ec-admin-panel-heading p{font-size:1rem}
-.ec-admin-kpi-label,.ec-admin-kpi>small,.ec-admin-kpi--attention>a{font-size:.875rem}
-.ec-admin-panel-heading h2{font-size:1.25rem}
-.ec-admin-total-pill,.ec-admin-queue-copy strong,.ec-admin-queue-count,.ec-admin-text-link,.ec-admin-catalog-total span,.ec-admin-bar-label,.ec-admin-catalog-footer,.ec-admin-image-card>div>span,.ec-admin-image-card>div>strong,.ec-admin-image-card a,.ec-admin-section-note,.ec-admin-workspace>a,.ec-admin-workspace-links a{font-size:.875rem}
-.ec-admin-queue-copy small,.ec-admin-workspace p{font-size:.8125rem}
-.ec-admin-workspace h3{font-size:1rem}
+/* Painel enxuto: números, pendências e acesso às áreas principais. */
+.ec-admin-dashboard{border-radius:12px;box-shadow:none;background:var(--surface)}
+.ec-admin-sidebar{padding-inline:18px}
+.ec-admin-nav{gap:4px}
+.ec-admin-nav a{font-size:.86rem}
+.ec-admin-nav-label{display:none}
+.ec-admin-brand small,.ec-admin-user small,.ec-admin-back{font-size:.76rem}
+.ec-admin-main{padding-top:30px}
+.ec-admin-topbar{margin-bottom:24px}
+.ec-admin-topbar h1{font-size:1.65rem}
+.ec-admin-breadcrumb,.ec-admin-access{font-size:.78rem}
+.ec-admin-access{border:0;background:transparent;padding:0}
+.ec-admin-welcome{display:block;min-height:0;margin-bottom:22px;padding:0;border:0;border-radius:0;background:none}
+.ec-admin-welcome h2{margin:7px 0;font-size:1.3rem;letter-spacing:-.025em}
+.ec-admin-welcome p{font-size:.9rem}
+.ec-admin-eyebrow{font-size:.68rem;letter-spacing:.08em}
+.ec-admin-welcome-link{margin-top:10px;font-size:.84rem}
+.ec-admin-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.ec-admin-kpi{min-height:0;padding:17px;border-radius:8px;box-shadow:none}
+.ec-admin-dashboard{grid-template-columns:260px minmax(0,1fr)}
+.ec-admin-brand strong{font-size:1.12rem}
+.ec-admin-brand small,.ec-admin-user strong,.ec-admin-user small,.ec-admin-back{font-size:.9rem}
+.ec-admin-nav a{min-height:44px;font-size:1rem}
+.ec-admin-main{font-size:1.05rem}
+.ec-admin-breadcrumb,.ec-admin-access{font-size:.9rem}
+.ec-admin-topbar h1{font-size:1.9rem}
+.ec-admin-welcome h2{font-size:1.55rem}
+.ec-admin-welcome p{font-size:1rem}
+.ec-admin-kpi-icon{display:none}
+.ec-admin-kpi-label,.ec-admin-kpi>small,.ec-admin-kpi--attention>a{font-size:.95rem}
+.ec-admin-kpi>strong{font-size:2rem}
+.ec-admin-overview-grid{gap:14px}
+.ec-admin-panel{padding:18px;border-radius:8px;box-shadow:none}
+.ec-admin-panel-heading h2{font-size:1.15rem}
+.ec-admin-panel-heading p,.ec-admin-queue-copy small{font-size:.95rem}
+.ec-admin-total-pill,.ec-admin-queue-copy strong,.ec-admin-queue-count,.ec-admin-text-link,.ec-admin-catalog-total span,.ec-admin-bar-label,.ec-admin-catalog-footer{font-size:.95rem}
+.ec-admin-queue-icon{display:none}
+.ec-admin-queue-item{gap:10px;padding:12px 2px}
+.ec-admin-queue-copy strong{font-weight:650}
+.ec-admin-catalog{padding:18px}
+.ec-admin-catalog-total strong{font-size:1.9rem}
+.ec-admin-bar{height:5px}
+.ec-admin-catalog-footer{margin-top:13px}
+@media(max-width:1150px){.ec-admin-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.ec-admin-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ec-admin-welcome{padding:0}.ec-admin-topbar h1{font-size:1.35rem}}
+@media(max-width:390px){.ec-admin-kpis{grid-template-columns:1fr}}

@@ -5,7 +5,7 @@
  var atual = ViewContext.RouteData.Values["controller"]?.ToString();
  var acao = ViewContext.RouteData.Values["action"]?.ToString();
  var adminModulePage = atual?.StartsWith("Admin", StringComparison.Ordinal) == true
-     || (atual == "Educacao" && acao == "Revisar")
+     || (atual == "Educacao" && (acao == "Revisar" || acao == "Publicar" || acao == "Editar"))
      || (atual == "Forum" && acao == "Moderacao");
  var mapaAberto = atual == "Avistamentos" || (atual == "Jornada" && acao == "Mapa");
 }
@@ -34,11 +34,6 @@
   <div class="ec-container ec-header-inner">
    <a class="ec-brand" asp-controller="Home" asp-action="Index"><img src="~/img/marca/logo-original.png" alt="" width="42" height="42" /><span>EcoCanta</span></a>
    <div class="ec-header-controls">
-    <button class="ec-theme-toggle" type="button" data-theme-toggle hidden aria-label="Modo escuro" aria-pressed="false">
-     <svg class="ec-theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-     <svg class="ec-theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 15.7A8.5 8.5 0 0 1 8.3 4 8.5 8.5 0 1 0 20 15.7Z"/></svg>
-     <span data-theme-label>Claro</span>
-    </button>
     <button class="ec-menu" type="button" aria-expanded="false" aria-controls="navegacao">Menu <span aria-hidden="true">☰</span></button>
    </div>
    <nav id="navegacao" class="ec-nav" aria-label="Navegação principal">
@@ -48,17 +43,24 @@
     <a aria-current="@(mapaAberto?"page":null)" class="ec-nav-map @(mapaAberto ? "active" : "")" asp-controller="Jornada" asp-action="Mapa">Mapa</a>
     <a aria-current="@(atual=="Campanhas"?"page":null)" class="@(atual == "Campanhas" ? "active" : "")" asp-controller="Campanhas" asp-action="Index">Campanhas</a>
     <a aria-current="@(atual=="Home"&&acao=="Sobre"?"page":null)" class="@(atual=="Home"&&acao=="Sobre"?"active":"")" asp-controller="Home" asp-action="Sobre">Sobre o projeto</a>
-    <div class="ec-nav-auth">
     @if (logado) {
-     <a aria-current="@(atual=="Jornada"&&acao=="Progresso"?"page":null)" asp-controller="Jornada" asp-action="Progresso">Meu progresso</a>
-     @if (User.IsInRole("Admin")) { <a asp-controller="Admin" asp-action="Index">Administração</a> }
+     <a aria-current="@(atual=="Jornada"&&acao=="Progresso"?"page":null)" class="@(atual=="Jornada"&&acao=="Progresso"?"active":"")" asp-controller="Jornada" asp-action="Progresso">Meu progresso</a>
+     @if (User.IsInRole("Admin")) { <a class="@(atual=="Admin"?"active":"")" asp-controller="Admin" asp-action="Index">Administração</a> }
+    }
+   </nav>
+   <div class="ec-nav-auth">
+    @if (logado) {
      <form asp-controller="Login" asp-action="Logout" method="post"><button class="ec-button ec-button-outline" type="submit">Sair</button></form>
     } else {
      <a class="ec-button ec-button-outline" asp-controller="Login" asp-action="Index">Entrar</a>
      <a class="ec-button" asp-controller="Cadastro" asp-action="Index">Cadastrar</a>
     }
-    </div>
-   </nav>
+    <button class="ec-theme-toggle" type="button" data-theme-toggle hidden aria-label="Modo escuro" aria-pressed="false">
+     <svg class="ec-theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+     <svg class="ec-theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 15.7A8.5 8.5 0 0 1 8.3 4 8.5 8.5 0 1 0 20 15.7Z"/></svg>
+     <span data-theme-label>Claro</span>
+    </button>
+   </div>
   </div>
  </header>
  <main id="conteudo" tabindex="-1">
@@ -72,7 +74,7 @@
  <footer class="ec-footer">
   <div class="ec-container ec-footer-grid">
    <div><a class="ec-brand" asp-controller="Home" asp-action="Index"><img src="~/img/marca/logo-original.png" alt="" width="40" height="40" />EcoCanta</a><p>Conhecer para preservar.<br />Educação ambiental sobre a fauna da Serra da Cantareira.</p></div>
-   <div><strong>Explore</strong><a asp-controller="Especies" asp-action="Index">Conheça os animais</a><a asp-controller="Jornada" asp-action="Index">Jogos e desafios</a><a asp-controller="Jornada" asp-action="Mapa">Mapa de avistamentos</a><a asp-controller="Educacao" asp-action="Index">Voz Estudantil</a></div>
+   <div><strong>Explore</strong><a asp-controller="Especies" asp-action="Index">Conheça os animais</a><a asp-controller="Jornada" asp-action="Index">Jogos e desafios</a><a asp-controller="Jornada" asp-action="Mapa">Mapa de avistamentos</a><a asp-controller="Educacao" asp-action="Index">Conteúdos educativos</a></div>
    <div><strong>Projeto</strong><a asp-controller="Campanhas" asp-action="Index">Campanhas</a><a asp-controller="Home" asp-action="Sobre">Sobre a EcoCanta</a><a asp-controller="Faq" asp-action="Index">Ajuda e orientações</a></div>
   </div>
   <div class="ec-container ec-footer-bottom">© 2026 EcoCanta · Grupo 12 · ETEC de Campo Limpo Paulista</div>

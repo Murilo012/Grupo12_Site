@@ -1,5 +1,78 @@
 @model List<TCC_Grupo12_III.Models.EstudoCientifico>
-@using System.Text.RegularExpressions
-@using System.Net
-@{ViewData["Title"]="Revisar Voz Estudantil";}
-<div class="ec-page"><h1>Revisar a Voz Estudantil</h1><partial name="_AdminTabs" />@foreach(var e in Model){<article class="ec-card mb-4"><h2 style="font-size:1.4rem">@e.Titulo</h2><p>@e.Autor · @e.StatusAprovacao</p><p>@e.Resumo</p><details><summary>Ler texto e referências</summary><p class="ec-article">@WebUtility.HtmlDecode(Regex.Replace(e.ConteudoHtml,"<[^>]+>"," "))</p><p class="ec-article">@e.ReferenciasTexto</p></details><form method="post" asp-action="Moderar"><input name="id" value="@e.Id" type="hidden" /><div class="ec-field"><label for="observacao-@e.Id">Observação para o estudante</label><textarea id="observacao-@e.Id" name="observacao" maxlength="1000" rows="2"></textarea></div><button class="ec-button" name="aprovar" value="true" type="submit">Aprovar publicação</button><button class="ec-button ec-button-outline" name="aprovar" value="false" type="submit">Solicitar revisão</button></form></article>}</div>
+@{
+    ViewData["Title"] = "Gerenciar conteúdos educativos";
+}
+<div class="ec-page">
+    <h1>Gerenciar conteúdos educativos</h1>
+    <partial name="_AdminTabs" />
+    <p>Publique novos artigos ou edite, oculte e exclua conteúdos do acervo educativo exibido aos estudantes.</p>
+    <div class="ec-actions">
+        <a class="ec-button" asp-action="Publicar">Publicar conteúdo</a>
+        <a class="ec-button ec-button-outline" asp-action="Index">Ver página pública</a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="ec-empty mt-4">
+            <p class="mb-0">Nenhum conteúdo cadastrado manualmente até o momento. Clique em <strong>Publicar conteúdo</strong> para adicionar um artigo ao acervo.</p>
+        </div>
+    }
+    else
+    {
+        <div class="ec-history mt-4">
+            <table>
+                <caption class="visually-hidden">Lista administrativa de conteúdos educativos</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Título</th>
+                        <th scope="col">Categoria</th>
+                        <th scope="col">Autoria</th>
+                        <th scope="col" style="white-space:nowrap;">Situação</th>
+                        <th scope="col" style="white-space:nowrap;">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var e in Model)
+                    {
+                        var publicado = e.StatusAprovacao == "Aprovado";
+                        <tr>
+                            <td>
+                                <strong>@e.Titulo</strong>
+                            </td>
+                            <td>@e.Categoria</td>
+                            <td>@e.Autor</td>
+                            <td style="white-space:nowrap;">@(publicado ? "Publicado" : "Oculto")</td>
+                            <td style="white-space:nowrap;">
+                                <div class="d-flex flex-wrap align-items-center gap-2">
+                                    <a asp-action="Editar" asp-route-id="@e.Id">Editar</a>
+                                    @if (publicado)
+                                    {
+                                        <span>·</span>
+                                        <a asp-action="Artigo" asp-route-slug="@e.Slug">Ver</a>
+                                    }
+                                    <span>·</span>
+                                    <form method="post" asp-action="Moderar" class="d-inline m-0">
+                                        <input name="id" value="@e.Id" type="hidden" />
+                                        <input name="aprovar" value="@(publicado ? "false" : "true")" type="hidden" />
+                                        <button type="submit" class="btn btn-link p-0 align-baseline" style="min-height:auto;font-size:.87rem;font-weight:600;color:var(--forest);">
+                                            @(publicado ? "Ocultar" : "Publicar")
+                                        </button>
+                                    </form>
+                                    <span>·</span>
+                                    <form method="post" asp-action="Excluir" class="d-inline m-0" onsubmit="return confirm('Excluir este conteúdo educativo permanentemente?');">
+                                        <input name="id" value="@e.Id" type="hidden" />
+                                        <button type="submit" class="btn btn-link p-0 align-baseline text-danger" style="min-height:auto;font-size:.87rem;font-weight:600;">
+                                            Excluir
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <p class="text-muted small mt-4 mb-0">Os 6 artigos-base iniciais do acervo sobre a fauna da Cantareira permanecem disponíveis para leitura pública e pesquisa, enquanto os conteúdos cadastrados pela administração podem ser publicados diretamente, editados, ocultados ou excluídos nesta listagem.</p>
+</div>

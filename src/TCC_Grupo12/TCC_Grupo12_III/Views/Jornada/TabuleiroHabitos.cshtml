@@ -41,7 +41,7 @@
         </button>
        }
        </div>
-       <div class="ec-habits-animal-footer"><span data-habits-animal-done hidden="@(cont<a.Necessidades.Count)">✓ Hábitos conectados</span><p class="ec-habits-protect" data-habits-protect hidden="@(cont<a.Necessidades.Count)">@a.Preservacao</p><a class="ec-button ec-button-outline" asp-controller="Especies" asp-action="Detalhe" asp-route-id="@a.EspecieId" target="_blank" rel="noopener">Ficha educativa</a></div>
+       <div class="ec-habits-animal-footer"><span data-habits-animal-done hidden="@(cont<a.Necessidades.Count)">✓ Hábitos conectados</span><p class="ec-habits-protect" data-habits-protect hidden="@(cont<a.Necessidades.Count)">@a.Preservacao</p><a class="ec-button ec-button-outline" asp-controller="Especies" asp-action="Detalhe" asp-route-id="@a.EspecieId" target="_blank" rel="noopener">Ficha educativa <span class="visually-hidden">de @a.Nome (abre em nova aba)</span></a></div>
       </section>
      }
     </div>
@@ -72,7 +72,7 @@
  </form>
  </div>
  <noscript><p class="ec-notice">Ative o JavaScript para movimentar as peças do tabuleiro.</p></noscript>
- <p class="ec-habits-note">As categorias estaduais exibidas seguem a <a href="@TabuleiroHabitosService.ListaSP" target="_blank" rel="noopener">lista de São Paulo de 2018</a>. Quase ameaçado não é uma categoria de ameaça. Cada avaliação se refere à sua região e data.</p>
+ <p class="ec-habits-note">As categorias estaduais exibidas seguem a <a href="@TabuleiroHabitosService.ListaSP" target="_blank" rel="noopener">lista de São Paulo de 2018 <span class="visually-hidden">(abre em nova aba)</span></a>. Quase ameaçado não é uma categoria de ameaça. Cada avaliação se refere à sua região e data.</p>
  <p class="ec-habits-note">As fotos representam categorias de hábitos e alimentos. Na floresta, observe à distância e deixe os animais buscarem seu alimento naturalmente.</p>
  <details class="ec-habits-references" id="fontes-tabuleiro"><summary>Fotografias e fontes do aprendizado</summary>
   <p>As fotografias representam espécies e categorias de hábitos. Não são avistamentos publicados pelos estudantes. A montagem “Em grupo” reúne fotos de indivíduos, sem afirmar que foram registrados juntos. O inseto ilustra uma categoria de alimento, sem afirmar ocorrência dessa espécie de inseto na Cantareira.</p>

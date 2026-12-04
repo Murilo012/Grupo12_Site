@@ -20,52 +20,35 @@
                 <span><strong>@nomeAdmin</strong><small>Administrador</small></span>
             </div>
 
-            <nav class="ec-admin-nav">
-                <span class="ec-admin-nav-label">PAINEL</span>
+            <nav class="ec-admin-nav" aria-label="Menu de módulos administrativos">
                 <a class="is-active" aria-current="page" asp-controller="Admin" asp-action="Index"><span aria-hidden="true">⌂</span>Visão geral</a>
-
-                <span class="ec-admin-nav-label">GERENCIAMENTO</span>
                 <a asp-controller="Admin" asp-action="Contas"><span aria-hidden="true">◎</span>Usuários</a>
-                <a asp-controller="AdminEspecies" asp-action="Index"><span aria-hidden="true">✳</span>Espécies</a>
-                <a asp-controller="AdminEspecieQuiz" asp-action="Index"><span aria-hidden="true">▤</span>Quizzes das espécies</a>
-                <a asp-controller="AdminJornada" asp-action="Index"><span aria-hidden="true">◇</span>Desafios</a>
-                <a asp-controller="AdminNiveis" asp-action="Index"><span aria-hidden="true">▥</span>Níveis do jogo</a>
-
-                <span class="ec-admin-nav-label">COMUNIDADE E CUIDADO</span>
+                <a asp-controller="AdminEspecies" asp-action="Index"><span aria-hidden="true">✳</span>Conteúdos</a>
+                <a asp-controller="AdminDenuncias" asp-action="Index"><span aria-hidden="true">◉</span>Moderação</a>
                 <a asp-controller="AdminCampanhas" asp-action="Index"><span aria-hidden="true">♧</span>Campanhas</a>
-                <a asp-controller="AdminAvistamentos" asp-action="Index"><span aria-hidden="true">⌖</span>Avistamentos</a>
-                <a asp-controller="AdminDenuncias" asp-action="Index"><span aria-hidden="true">◉</span>Moderação geral</a>
-                <a asp-controller="Educacao" asp-action="Revisar"><span aria-hidden="true">▧</span>Voz Estudantil</a>
-                <a asp-controller="Forum" asp-action="Moderacao"><span aria-hidden="true">☷</span>Fórum</a>
-                <a asp-controller="AdminFaq" asp-action="Index"><span aria-hidden="true">?</span>Suporte</a>
             </nav>
 
             <a class="ec-admin-back" asp-controller="Home" asp-action="Index"><span aria-hidden="true">↗</span> Abrir site público</a>
         </aside>
 
         <div class="ec-admin-main">
-            <header class="ec-admin-topbar">
+            <div class="ec-admin-topbar">
                 <div><span class="ec-admin-breadcrumb">EcoCanta <span>/</span> Administração</span><h1>Painel de gestão</h1></div>
-                <span class="ec-admin-access"><span aria-hidden="true"></span>Acesso administrativo</span>
-            </header>
+                <span class="ec-admin-access">Olá, @nomeAdmin</span>
+            </div>
 
             <section class="ec-admin-welcome" aria-labelledby="ec-admin-welcome-title">
                 <div class="ec-admin-welcome-copy">
-                    <span class="ec-admin-eyebrow">GESTÃO DA SERRA DA CANTAREIRA</span>
-                    <h2 id="ec-admin-welcome-title">Tudo em um só lugar.</h2>
-                    <p>Acompanhe a comunidade, revise contribuições e mantenha os conteúdos da EcoCanta em dia.</p>
-                    <a class="ec-admin-welcome-link" asp-controller="AdminDenuncias" asp-action="Index">Abrir central de moderação <span aria-hidden="true">→</span></a>
-                </div>
-                <div class="ec-admin-welcome-visual">
-                    <img src="~/img/jogos/cantareira-floresta-v5.jpg" asp-append-version="true" alt="Floresta da Serra da Cantareira" />
-                    <div class="ec-admin-pending-highlight"><span>Pendências para acompanhar</span><strong>@Model.TotalPendencias</strong></div>
+                    <span class="ec-admin-eyebrow">ADMINISTRAÇÃO</span>
+                    <h2 id="ec-admin-welcome-title">Resumo da plataforma</h2>
+                    <p>Acompanhe os principais números e revise o que precisa de atenção.</p>
+                    <a class="ec-admin-welcome-link" asp-controller="AdminDenuncias" asp-action="Index">Ver pendências <span aria-hidden="true">→</span></a>
                 </div>
             </section>
 
-            <section class="ec-admin-kpis" aria-label="Indicadores gerais">
+            <section class="ec-admin-kpis" aria-label="Indicadores principais">
                 <article class="ec-admin-kpi"><span class="ec-admin-kpi-icon" aria-hidden="true">◎</span><span class="ec-admin-kpi-label">Contas cadastradas</span><strong>@Model.TotalContas</strong><small>@Model.UsuariosSuspensos suspensas · @Model.UsuariosBanidos bloqueadas</small></article>
                 <article class="ec-admin-kpi"><span class="ec-admin-kpi-icon" aria-hidden="true">✳</span><span class="ec-admin-kpi-label">Espécies no catálogo</span><strong>@Model.TotalEspecies</strong><small>@Model.TotalAves aves · @Model.TotalTerrestres terrestres</small></article>
-                <article class="ec-admin-kpi"><span class="ec-admin-kpi-icon" aria-hidden="true">▤</span><span class="ec-admin-kpi-label">Conteúdos de aprendizagem</span><strong>@(Model.TotalQuizPerguntas + Model.TotalDesafioPerguntas)</strong><small>@Model.TotalQuizPerguntas perguntas de quiz · @Model.TotalDesafioPerguntas de desafio</small></article>
                 <article class="ec-admin-kpi ec-admin-kpi--attention"><span class="ec-admin-kpi-icon" aria-hidden="true">⌖</span><span class="ec-admin-kpi-label">Avistamentos aguardando</span><strong>@Model.AvistamentosPendentes</strong><small>De @Model.TotalAvistamentos registros enviados</small><a asp-controller="AdminAvistamentos" asp-action="Index">Revisar avistamentos <span aria-hidden="true">→</span></a></article>
             </section>
 
@@ -74,12 +57,9 @@
                     <div class="ec-admin-panel-heading"><div><span class="ec-admin-eyebrow">REVISÃO E ACOMPANHAMENTO</span><h2 id="ec-admin-queue-title">Central de pendências</h2><p>Atalhos para os itens que precisam de atenção da equipe.</p></div><span class="ec-admin-total-pill">@Model.TotalPendencias no total</span></div>
                     <div class="ec-admin-queue-list">
                         <a asp-controller="AdminAvistamentos" asp-action="Index" class="ec-admin-queue-item"><span class="ec-admin-queue-icon" aria-hidden="true">⌖</span><span class="ec-admin-queue-copy"><strong>Avistamentos</strong><small>Validar registros enviados pela comunidade</small></span><span class="ec-admin-queue-count @(Model.AvistamentosPendentes == 0 ? "is-empty" : "")">@Model.AvistamentosPendentes</span><span class="ec-admin-chevron" aria-hidden="true">→</span></a>
-                        <a asp-controller="AdminDenuncias" asp-action="Index" asp-route-aba="estudos" asp-route-statusEstudo="pendente" class="ec-admin-queue-item"><span class="ec-admin-queue-icon" aria-hidden="true">▧</span><span class="ec-admin-queue-copy"><strong>Voz Estudantil</strong><small>Revisar textos e estudos submetidos</small></span><span class="ec-admin-queue-count @(Model.EstudosPendentes == 0 ? "is-empty" : "")">@Model.EstudosPendentes</span><span class="ec-admin-chevron" aria-hidden="true">→</span></a>
+                        <a asp-controller="Educacao" asp-action="Revisar" class="ec-admin-queue-item"><span class="ec-admin-queue-icon" aria-hidden="true">▧</span><span class="ec-admin-queue-copy"><strong>Conteúdos educativos</strong><small>Publicar, editar ou ocultar artigos do acervo</small></span><span class="ec-admin-queue-count @(Model.EstudosPendentes == 0 ? "is-empty" : "")">@Model.EstudosPendentes</span><span class="ec-admin-chevron" aria-hidden="true">→</span></a>
                         <a asp-controller="AdminCampanhas" asp-action="Index" asp-route-aba="pendentes" class="ec-admin-queue-item"><span class="ec-admin-queue-icon" aria-hidden="true">♧</span><span class="ec-admin-queue-copy"><strong>Campanhas</strong><small>Aprovar ou devolver propostas</small></span><span class="ec-admin-queue-count @(Model.CampanhasPendentes == 0 ? "is-empty" : "")">@Model.CampanhasPendentes</span><span class="ec-admin-chevron" aria-hidden="true">→</span></a>
                         <a asp-controller="AdminDenuncias" asp-action="Index" asp-route-aba="denuncias" asp-route-status="pendente" class="ec-admin-queue-item"><span class="ec-admin-queue-icon" aria-hidden="true">◉</span><span class="ec-admin-queue-copy"><strong>Denúncias</strong><small>Analisar ocorrências ainda não resolvidas</small></span><span class="ec-admin-queue-count @(Model.DenunciasPendentes == 0 ? "is-empty" : "")">@Model.DenunciasPendentes</span><span class="ec-admin-chevron" aria-hidden="true">→</span></a>
-                        <a asp-controller="AdminDenuncias" asp-action="Index" asp-route-aba="jornalistas" asp-route-statusJornalista="pendente" class="ec-admin-queue-item"><span class="ec-admin-queue-icon" aria-hidden="true">✎</span><span class="ec-admin-queue-copy"><strong>Credenciais de jornalista</strong><small>Conferir solicitações de acesso</small></span><span class="ec-admin-queue-count @(Model.JornalistasPendentes == 0 ? "is-empty" : "")">@Model.JornalistasPendentes</span><span class="ec-admin-chevron" aria-hidden="true">→</span></a>
-                        <a asp-controller="AdminDenuncias" asp-action="Index" asp-route-aba="comunidades" asp-route-statusComunidade="pendente" class="ec-admin-queue-item"><span class="ec-admin-queue-icon" aria-hidden="true">☷</span><span class="ec-admin-queue-copy"><strong>Comunidades do fórum</strong><small>Avaliar novas comunidades propostas</small></span><span class="ec-admin-queue-count @(Model.ComunidadesPendentes == 0 ? "is-empty" : "")">@Model.ComunidadesPendentes</span><span class="ec-admin-chevron" aria-hidden="true">→</span></a>
-                        <a asp-controller="AdminFaq" asp-action="Index" asp-route-status="Aberto" class="ec-admin-queue-item"><span class="ec-admin-queue-icon" aria-hidden="true">?</span><span class="ec-admin-queue-copy"><strong>Atendimentos de suporte</strong><small>Responder dúvidas em aberto</small></span><span class="ec-admin-queue-count @(Model.FaqAbertos == 0 ? "is-empty" : "")">@Model.FaqAbertos</span><span class="ec-admin-chevron" aria-hidden="true">→</span></a>
                     </div>
                 </section>
 
@@ -94,23 +74,8 @@
                         <div class="ec-admin-catalog-footer"><span><strong>@(Model.NiveisAtivos)/@(Model.TotalNiveis)</strong> níveis ativos</span><span><strong>@Model.TotalModeradores</strong> moderadores</span></div>
                     </section>
 
-                    <section class="ec-admin-image-card" aria-label="Preservação da Cantareira">
-                        <img src="~/img/campanhas/monitoramento.jpg" asp-append-version="true" alt="Ação de monitoramento da floresta" loading="lazy" />
-                        <div><span>COMUNIDADE EM AÇÃO</span><strong>@Model.TotalCampanhas campanhas · @Model.TotalComunidades comunidades</strong><a asp-controller="AdminCampanhas" asp-action="Index">Acompanhar atividades <span aria-hidden="true">→</span></a></div>
-                    </section>
                 </div>
             </div>
-
-            <section class="ec-admin-workspaces" aria-labelledby="ec-admin-workspaces-title">
-                <div class="ec-admin-panel-heading"><div><span class="ec-admin-eyebrow">ACESSO DIRETO</span><h2 id="ec-admin-workspaces-title">Áreas de gestão</h2></div><span class="ec-admin-section-note">Gerenciamento geral do site</span></div>
-                <div class="ec-admin-workspace-grid">
-                    <article class="ec-admin-workspace"><span class="ec-admin-workspace-icon" aria-hidden="true">◎</span><h3>Usuários e acessos</h3><p>Contas, permissões e situação dos participantes da comunidade.</p><a asp-controller="Admin" asp-action="Contas">Gerenciar usuários <span aria-hidden="true">→</span></a></article>
-                    <article class="ec-admin-workspace"><span class="ec-admin-workspace-icon" aria-hidden="true">✳</span><h3>Conteúdo e desafios</h3><p>Espécies, perguntas dos quizzes, desafios e níveis do jogo.</p><div class="ec-admin-workspace-links"><a asp-controller="AdminEspecies" asp-action="Index">Catálogo</a><a asp-controller="AdminEspecieQuiz" asp-action="Index">Quizzes</a><a asp-controller="AdminJornada" asp-action="Index">Desafios</a><a asp-controller="AdminNiveis" asp-action="Index">Níveis</a></div></article>
-                    <article class="ec-admin-workspace"><span class="ec-admin-workspace-icon" aria-hidden="true">♧</span><h3>Campanhas e fórum</h3><p>Atividades, comunidades e conversas da rede EcoCanta.</p><div class="ec-admin-workspace-links"><a asp-controller="AdminCampanhas" asp-action="Index">Campanhas</a><a asp-controller="Forum" asp-action="Moderacao">Moderação do fórum</a></div></article>
-                    <article class="ec-admin-workspace"><span class="ec-admin-workspace-icon" aria-hidden="true">⌖</span><h3>Observação e cuidado</h3><p>Avistamentos, denúncias, contribuições estudantis e atendimento.</p><div class="ec-admin-workspace-links"><a asp-controller="AdminAvistamentos" asp-action="Index">Avistamentos</a><a asp-controller="AdminDenuncias" asp-action="Index">Denúncias e solicitações</a><a asp-controller="Educacao" asp-action="Revisar">Voz Estudantil</a><a asp-controller="AdminFaq" asp-action="Index">Suporte</a></div></article>
-                </div>
-            </section>
-            <footer class="ec-admin-footer-note">Os indicadores são atualizados a partir dos registros atuais da plataforma.</footer>
         </div>
     </div>
 </div>

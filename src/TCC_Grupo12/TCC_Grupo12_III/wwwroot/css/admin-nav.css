@@ -11,7 +11,11 @@
 .ec-admin-module-link.is-active .ec-admin-module-icon{background:#ffffff24;color:inherit}
 .ec-admin-module-link>span:last-child{min-width:0;overflow-wrap:anywhere}
 .ec-admin-module-link:focus-visible{outline-offset:2px}
+/* Links do painel administrativo legíveis em apresentação. */
+.ec-admin-nav-group h2{font-size:.75rem}
+.ec-admin-module-link{font-size:.84rem;min-height:46px}
+.ec-admin-module-icon{width:30px;height:30px;flex-basis:30px}
 @media(max-width:1120px){.ec-admin-nav-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.ec-admin-nav-group:last-child{grid-column:1/-1}.ec-admin-nav-group:last-child .ec-admin-nav-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){.ec-admin-nav-groups{grid-template-columns:minmax(0,1fr)}.ec-admin-nav-group:last-child{grid-column:auto}.ec-admin-nav-group:last-child .ec-admin-nav-links{grid-template-columns:repeat(2,minmax(0,1fr))}.ec-admin-nav-group{padding:12px}.ec-admin-module-link{font-size:.67rem}}
+@media(max-width:700px){.ec-admin-nav-groups{grid-template-columns:minmax(0,1fr)}.ec-admin-nav-group:last-child{grid-column:auto}.ec-admin-nav-group:last-child .ec-admin-nav-links{grid-template-columns:repeat(2,minmax(0,1fr))}.ec-admin-nav-group{padding:12px}.ec-admin-module-link{font-size:.8rem}}
 @media(max-width:420px){.ec-admin-nav-links,.ec-admin-nav-group:last-child .ec-admin-nav-links{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.ec-admin-module-link{transition:none}}

@@ -29,7 +29,7 @@ public class AdminController(AppDbContext db):Controller {
    ComunidadesPendentes=await db.ForumComunidades.CountAsync(c=>c.StatusAprovacao=="Pendente"),
    DenunciasPendentes=await db.Denuncias.CountAsync(d=>!d.Resolvida),
    JornalistasPendentes=await db.Usuarios.CountAsync(u=>u.StatusJornalista=="Pendente"),
-   EstudosPendentes=await db.EstudosCientificos.CountAsync(e=>e.StatusAprovacao=="Pendente"),
+   EstudosPendentes=await db.EstudosCientificos.CountAsync(e=>e.StatusAprovacao!="Aprovado"),
    FaqAbertos=await db.FaqTickets.CountAsync(t=>t.Status=="Aberto")
   };
   return View(painel);
